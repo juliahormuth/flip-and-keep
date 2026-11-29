@@ -67,6 +67,11 @@ class ReviewIntegrationTest {
 		return mockMvc.perform(get("/api/decks/" + deckId + "/study").cookie(session.session()));
 	}
 
+	private void join(Session session, String deckId) throws Exception {
+		mockMvc.perform(withCsrf(post("/api/decks/" + deckId + "/members").cookie(session.session()), session.csrf()))
+				.andExpect(status().isCreated());
+	}
+
 	private int scheduleCount(String flashcardId) {
 		return jdbc.queryForObject("SELECT count(*) FROM review_schedules WHERE flashcard_id = ?::uuid",
 				Integer.class, flashcardId);
@@ -127,12 +132,29 @@ class ReviewIntegrationTest {
 	}
 
 	@Test
+	void aPublicDeckIsStudiedOnlyAfterJoiningIt() throws Exception {
+		Session owner = registerAndLogin(mockMvc, uniqueEmail());
+		Session stranger = registerAndLogin(mockMvc, uniqueEmail());
+		String deckId = createDeck(owner, "PUBLIC");
+		String cardId = addFlashcard(owner, deckId, "Open");
+
+		queue(stranger, deckId).andExpect(status().isForbidden());
+		review(stranger, deckId, cardId, "GOOD").andExpect(status().isForbidden());
+		assertThat(scheduleCount(cardId)).isZero();
+
+		join(stranger, deckId);
+		queue(stranger, deckId).andExpect(status().isOk());
+		review(stranger, deckId, cardId, "GOOD").andExpect(status().isOk());
+	}
+
+	@Test
 	void eachUserHasAnIndependentScheduleOnAPublicDeck() throws Exception {
 		Session owner = registerAndLogin(mockMvc, uniqueEmail());
 		Session stranger = registerAndLogin(mockMvc, uniqueEmail());
 		String deckId = createDeck(owner, "PUBLIC");
 		String cardId = addFlashcard(owner, deckId, "Open");
 		review(owner, deckId, cardId, "EASY").andExpect(status().isOk());
+		join(stranger, deckId);
 
 		queue(owner, deckId).andExpect(jsonPath("$.length()").value(0));
 		queue(stranger, deckId).andExpect(jsonPath("$.length()").value(1));

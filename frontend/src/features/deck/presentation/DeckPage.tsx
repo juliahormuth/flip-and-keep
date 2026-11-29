@@ -47,12 +47,14 @@ export function DeckPage() {
 				<div className={styles.titleRow}>
 					<h1 className={styles.title}>{deck.name}</h1>
 					<div className={styles.actions}>
-						<ButtonLink to={`/decks/${deck.id}/study`}>
-							<PlayIcon size={18} />
-							Estudar
-						</ButtonLink>
+						{deck.role && (
+							<ButtonLink to={`/decks/${deck.id}/study`}>
+								<PlayIcon size={18} />
+								Estudar
+							</ButtonLink>
+						)}
 						{!deck.ownedByMe && !deck.role && (
-							<Button type="button" variant="secondary" loading={joinDeck.isPending} onClick={() => joinDeck.mutate(deck.id)}>
+							<Button type="button" loading={joinDeck.isPending} onClick={() => joinDeck.mutate(deck.id)}>
 								<PlusIcon size={18} />
 								Participar
 							</Button>

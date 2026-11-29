@@ -17,7 +17,10 @@ import br.com.memdeck.deck.application.DeckAccessFinder;
 import br.com.memdeck.deck.application.InMemoryDeckGateway;
 import br.com.memdeck.deck.application.InMemoryDeckMemberGateway;
 import br.com.memdeck.deck.domain.Deck;
+import br.com.memdeck.deck.domain.DeckMember;
 import br.com.memdeck.deck.domain.DeckNotFoundException;
+import br.com.memdeck.deck.domain.DeckRole;
+import br.com.memdeck.deck.domain.NotDeckParticipantException;
 import br.com.memdeck.deck.domain.Visibility;
 import br.com.memdeck.flashcard.application.InMemoryFlashcardGateway;
 import br.com.memdeck.flashcard.domain.Flashcard;
@@ -32,9 +35,10 @@ class ListStudyQueueUseCaseTest {
 
 	private final Clock clock = Clock.fixed(Instant.parse("2026-11-17T10:00:00Z"), ZoneOffset.UTC);
 	private final InMemoryDeckGateway decks = new InMemoryDeckGateway();
+	private final InMemoryDeckMemberGateway members = new InMemoryDeckMemberGateway();
 	private final InMemoryFlashcardGateway flashcards = new InMemoryFlashcardGateway();
 	private final InMemoryReviewGateway reviews = new InMemoryReviewGateway(flashcards);
-	private final ListStudyQueueUseCase useCase = new ListStudyQueueUseCaseImpl(new DeckAccessFinder(decks, new InMemoryDeckMemberGateway()), flashcards, reviews, clock);
+	private final ListStudyQueueUseCase useCase = new ListStudyQueueUseCaseImpl(new DeckAccessFinder(decks, members), flashcards, reviews, clock);
 
 	private Deck deck(Visibility visibility) {
 		return decks.save(Deck.create(OWNER, "Anatomy", null, visibility));
@@ -139,11 +143,21 @@ class ListStudyQueueUseCaseTest {
 		Deck deck = deck(Visibility.PUBLIC);
 		Flashcard card = card(deck, "shared");
 		reviewedOn(OWNER, card, ReviewGrade.GOOD, TODAY);
+		members.save(DeckMember.join(deck.getId(), STRANGER, DeckRole.READER));
 
 		assertThat(useCase.execute(deck.getId(), OWNER)).isEmpty();
-		List<StudyCard> forStranger = useCase.execute(deck.getId(), STRANGER);
-		assertThat(fronts(forStranger)).containsExactly("shared");
-		assertThat(forStranger.get(0).newCard()).isTrue();
+		List<StudyCard> forReader = useCase.execute(deck.getId(), STRANGER);
+		assertThat(fronts(forReader)).containsExactly("shared");
+		assertThat(forReader.get(0).newCard()).isTrue();
+	}
+
+	@Test
+	void aPublicDeckCannotBeStudiedWithoutJoiningIt() {
+		Deck deck = deck(Visibility.PUBLIC);
+		card(deck, "shared");
+
+		assertThatThrownBy(() -> useCase.execute(deck.getId(), STRANGER))
+				.isInstanceOf(NotDeckParticipantException.class);
 	}
 
 	@Test

@@ -6,7 +6,7 @@ import { Button } from '../../../shared/ui/Button';
 import { ArrowLeftIcon } from '../../../shared/ui/icons';
 import { DeckNotFoundError } from '../../deck/domain/errors';
 import { useDeck } from '../../deck/presentation/deckQueries';
-import { StudyDeckNotFoundError, StudyFlashcardNotFoundError } from '../domain/errors';
+import { StudyDeckNotFoundError, StudyFlashcardNotFoundError, StudyNotParticipantError } from '../domain/errors';
 import type { StudyCard } from '../domain/StudyCard';
 import { gradeOptions } from './gradeOptions';
 import { loadQueueErrorMessage, recordReviewErrorMessage } from './reviewMessages';
@@ -27,6 +27,15 @@ export function StudyPage() {
 				<h1 className={styles.title}>Baralho não encontrado</h1>
 				<p>Esse baralho não existe ou você não tem acesso a ele.</p>
 				<ButtonLink to="/">Voltar ao início</ButtonLink>
+			</div>
+		);
+	}
+	if (queue.error instanceof StudyNotParticipantError) {
+		return (
+			<div className={styles.message}>
+				<h1 className={styles.title}>Participe para estudar</h1>
+				<p>Entre neste baralho para estudar os flashcards.</p>
+				<ButtonLink to={`/decks/${deckId}`}>Voltar ao baralho</ButtonLink>
 			</div>
 		);
 	}

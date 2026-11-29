@@ -27,6 +27,15 @@ describe('HomePage', () => {
 		expect(screen.getByRole('link', { name: 'English' })).toHaveAttribute('href', '/decks/d2');
 	});
 
+	it('shows my role on each deck, including the ones I own', async () => {
+		server.use(http.get('*/api/decks', () => HttpResponse.json([{ ...english, role: 'OWNER' }, { ...anatomy, role: 'READER' }])));
+		renderApp('/');
+
+		const [owned, joined] = within(await screen.findByRole('list', { name: 'Seus baralhos' })).getAllByRole('article');
+		expect(within(owned!).getByText('Dono')).toBeInTheDocument();
+		expect(within(joined!).getByText('Leitor')).toBeInTheDocument();
+	});
+
 	it('shows how many decks there are', async () => {
 		server.use(http.get('*/api/decks', () => HttpResponse.json([english, anatomy])));
 		renderApp('/');

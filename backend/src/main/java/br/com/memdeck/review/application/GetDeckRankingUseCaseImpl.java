@@ -15,7 +15,6 @@ import br.com.memdeck.deck.application.DeckAccess;
 import br.com.memdeck.deck.application.DeckAccessFinder;
 import br.com.memdeck.deck.application.DeckMemberGateway;
 import br.com.memdeck.deck.domain.DeckMember;
-import br.com.memdeck.deck.domain.NotDeckParticipantException;
 import br.com.memdeck.user.application.UserGateway;
 import br.com.memdeck.user.domain.User;
 
@@ -38,10 +37,7 @@ public class GetDeckRankingUseCaseImpl implements GetDeckRankingUseCase {
 
 	@Override
 	public List<RankingEntry> execute(UUID deckId, UUID requesterId) {
-		DeckAccess found = access.viewable(deckId, requesterId);
-		if (found.role() == null) {
-			throw new NotDeckParticipantException(deckId);
-		}
+		DeckAccess found = access.participating(deckId, requesterId);
 		Set<UUID> participantIds = new HashSet<>(members.findByDeck(deckId).stream().map(DeckMember::getUserId).toList());
 		participantIds.add(found.deck().getOwnerId());
 		Map<UUID, Long> counts = logs.countReviewedByUser(deckId);

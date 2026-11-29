@@ -1,7 +1,7 @@
 import { http, HttpResponse } from 'msw';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { server } from '../../../test/server';
-import { StudyDeckNotFoundError, StudyFlashcardNotFoundError } from '../domain/errors';
+import { StudyDeckNotFoundError, StudyFlashcardNotFoundError, StudyNotParticipantError } from '../domain/errors';
 import { HttpReviewGateway } from './HttpReviewGateway';
 
 const gateway = new HttpReviewGateway();
@@ -22,6 +22,12 @@ describe('HttpReviewGateway', () => {
 		server.use(http.get('*/api/decks/d1/study', () => HttpResponse.json({ detail: 'x' }, { status: 404 })));
 
 		await expect(gateway.listStudyQueue('d1')).rejects.toBeInstanceOf(StudyDeckNotFoundError);
+	});
+
+	it('translates 403 when listing the queue without taking part in the deck', async () => {
+		server.use(http.get('*/api/decks/d1/study', () => HttpResponse.json({ detail: 'x' }, { status: 403 })));
+
+		await expect(gateway.listStudyQueue('d1')).rejects.toBeInstanceOf(StudyNotParticipantError);
 	});
 
 	it('records a review with the grade in the body', async () => {

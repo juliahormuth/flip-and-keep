@@ -39,7 +39,7 @@ public class ListStudyQueueUseCaseImpl implements ListStudyQueueUseCase {
 
 	@Override
 	public List<StudyCard> execute(UUID deckId, UUID requesterId) {
-		access.viewable(deckId, requesterId);
+		access.participating(deckId, requesterId);
 		LocalDate today = LocalDate.now(clock);
 
 		Map<UUID, Flashcard> cardsById = flashcards.findByDeckNewestFirst(deckId).stream()

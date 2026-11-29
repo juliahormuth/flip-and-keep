@@ -44,7 +44,7 @@ test('a deck without flashcards has nothing to study', async ({ page }) => {
 	await expect(page.getByRole('heading', { name: 'Nada para estudar agora' })).toBeVisible();
 });
 
-test('another user studies a public deck with their own progress, and a private deck stays hidden', async ({ page, browser }) => {
+test('another user joins a public deck to study it with their own progress, and a private deck stays hidden', async ({ page, browser }) => {
 	await registerThroughTheUi(page, uniqueEmail());
 	await createDeckThroughTheUi(page, 'Público de estudo', { visibility: 'Público' });
 	const publicUrl = page.url();
@@ -60,6 +60,11 @@ test('another user studies a public deck with their own progress, and a private 
 	const stranger = await strangerContext.newPage();
 	await registerThroughTheUi(stranger, uniqueEmail());
 	await stranger.goto(`${publicUrl}/study`);
+	await expect(stranger.getByRole('heading', { name: 'Participe para estudar' })).toBeVisible();
+	await stranger.getByRole('link', { name: 'Voltar ao baralho' }).click();
+	await expect(stranger.getByRole('link', { name: 'Estudar' })).toHaveCount(0);
+	await stranger.getByRole('button', { name: 'Participar' }).click();
+	await stranger.getByRole('link', { name: 'Estudar' }).click();
 	await expect(stranger.getByText('Aberto?')).toBeVisible();
 	await stranger.goto(privateStudyUrl);
 	await expect(stranger.getByRole('heading', { name: 'Baralho não encontrado' })).toBeVisible();

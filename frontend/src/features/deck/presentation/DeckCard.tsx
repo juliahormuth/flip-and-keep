@@ -14,7 +14,7 @@ export function DeckCard({ deck, action }: { deck: Deck; action?: ReactNode }) {
 					<LayersIcon size={24} />
 				</span>
 				<div className={styles.badges}>
-					{deck.role && deck.role !== 'OWNER' && <span className={styles.role}>{roleLabels[deck.role]}</span>}
+					{deck.role && <span className={styles.role}>{roleLabels[deck.role]}</span>}
 					<VisibilityBadge visibility={deck.visibility} />
 				</div>
 			</div>

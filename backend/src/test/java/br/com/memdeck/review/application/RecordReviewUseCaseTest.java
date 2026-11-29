@@ -15,7 +15,10 @@ import br.com.memdeck.deck.application.DeckAccessFinder;
 import br.com.memdeck.deck.application.InMemoryDeckGateway;
 import br.com.memdeck.deck.application.InMemoryDeckMemberGateway;
 import br.com.memdeck.deck.domain.Deck;
+import br.com.memdeck.deck.domain.DeckMember;
 import br.com.memdeck.deck.domain.DeckNotFoundException;
+import br.com.memdeck.deck.domain.DeckRole;
+import br.com.memdeck.deck.domain.NotDeckParticipantException;
 import br.com.memdeck.deck.domain.Visibility;
 import br.com.memdeck.flashcard.application.InMemoryFlashcardGateway;
 import br.com.memdeck.flashcard.domain.Flashcard;
@@ -31,10 +34,11 @@ class RecordReviewUseCaseTest {
 
 	private final Clock clock = Clock.fixed(Instant.parse("2026-11-17T23:59:00Z"), ZoneOffset.UTC);
 	private final InMemoryDeckGateway decks = new InMemoryDeckGateway();
+	private final InMemoryDeckMemberGateway members = new InMemoryDeckMemberGateway();
 	private final InMemoryFlashcardGateway flashcards = new InMemoryFlashcardGateway();
 	private final InMemoryReviewGateway reviews = new InMemoryReviewGateway(flashcards);
 	private final InMemoryReviewLogGateway logs = new InMemoryReviewLogGateway();
-	private final RecordReviewUseCase useCase = new RecordReviewUseCaseImpl(new DeckAccessFinder(decks, new InMemoryDeckMemberGateway()), flashcards, reviews, logs, clock);
+	private final RecordReviewUseCase useCase = new RecordReviewUseCaseImpl(new DeckAccessFinder(decks, members), flashcards, reviews, logs, clock);
 
 	private Deck deck(Visibility visibility) {
 		return decks.save(Deck.create(OWNER, "Anatomy", null, visibility));
@@ -74,9 +78,10 @@ class RecordReviewUseCaseTest {
 	}
 
 	@Test
-	void aStrangerStudiesAPublicDeckWithTheirOwnSchedule() {
+	void aReaderStudiesTheDeckWithTheirOwnSchedule() {
 		Deck deck = deck(Visibility.PUBLIC);
 		Flashcard card = card(deck);
+		members.save(DeckMember.join(deck.getId(), STRANGER, DeckRole.READER));
 		useCase.execute(new RecordReviewCommand(OWNER, deck.getId(), card.getId(), ReviewGrade.EASY));
 
 		ReviewSchedule schedule = useCase.execute(
@@ -84,6 +89,17 @@ class RecordReviewUseCaseTest {
 
 		assertThat(schedule.getUserId()).isEqualTo(STRANGER);
 		assertThat(reviews.size()).isEqualTo(2);
+	}
+
+	@Test
+	void aPublicDeckCannotBeReviewedWithoutJoiningIt() {
+		Deck deck = deck(Visibility.PUBLIC);
+		Flashcard card = card(deck);
+
+		assertThatThrownBy(() -> useCase.execute(
+				new RecordReviewCommand(STRANGER, deck.getId(), card.getId(), ReviewGrade.GOOD)))
+				.isInstanceOf(NotDeckParticipantException.class);
+		assertThat(reviews.size()).isZero();
 	}
 
 	@Test

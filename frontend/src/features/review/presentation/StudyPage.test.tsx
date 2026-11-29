@@ -77,6 +77,14 @@ describe('StudyPage', () => {
 		expect(screen.getByRole('link', { name: 'Voltar ao baralho' })).toHaveAttribute('href', '/decks/d1');
 	});
 
+	it('asks a user who has not joined the deck to participate first', async () => {
+		server.use(http.get('*/api/decks/d1/study', () => HttpResponse.json({}, { status: 403 })));
+		renderApp('/decks/d1/study');
+
+		expect(await screen.findByRole('heading', { name: 'Participe para estudar' })).toBeInTheDocument();
+		expect(screen.getByRole('link', { name: 'Voltar ao baralho' })).toHaveAttribute('href', '/decks/d1');
+	});
+
 	it('tells when there is nothing to study', async () => {
 		useQueue([]);
 		renderApp('/decks/d1/study');
@@ -131,8 +139,8 @@ describe('StudyPage', () => {
 		expect(await screen.findByRole('link', { name: 'Estudar' })).toHaveAttribute('href', '/decks/d1/study');
 	});
 
-	it('offers the study button to someone who does not own the deck', async () => {
-		server.use(http.get('*/api/decks/d1', () => HttpResponse.json({ ...deckDto, ownedByMe: false, role: null, visibility: 'PUBLIC' })));
+	it('offers the study button to a participant who does not own the deck', async () => {
+		server.use(http.get('*/api/decks/d1', () => HttpResponse.json({ ...deckDto, ownedByMe: false, role: 'READER', visibility: 'PUBLIC' })));
 		renderApp('/decks/d1');
 
 		expect(await screen.findByRole('link', { name: 'Estudar' })).toBeInTheDocument();

@@ -32,7 +32,7 @@ public class RecordReviewUseCaseImpl implements RecordReviewUseCase {
 
 	@Override
 	public ReviewSchedule execute(RecordReviewCommand command) {
-		access.viewable(command.deckId(), command.requesterId());
+		access.participating(command.deckId(), command.requesterId());
 		flashcards.findById(command.flashcardId())
 				.filter(found -> found.getDeckId().equals(command.deckId()))
 				.orElseThrow(() -> new FlashcardNotFoundException(command.flashcardId()));

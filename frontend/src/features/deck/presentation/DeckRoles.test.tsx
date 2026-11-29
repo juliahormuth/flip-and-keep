@@ -51,6 +51,14 @@ describe('deck page by role', () => {
 		expect(screen.queryByRole('link', { name: 'Editar flashcard' })).not.toBeInTheDocument();
 	});
 
+	it('asks someone who has not joined to participate before studying', async () => {
+		server.use(http.get('*/api/decks/d1', () => HttpResponse.json({ ...deckDto, visibility: 'PUBLIC', role: null })));
+		renderApp('/decks/d1');
+
+		expect(await screen.findByRole('button', { name: 'Participar' })).toBeInTheDocument();
+		expect(screen.queryByRole('link', { name: 'Estudar' })).not.toBeInTheDocument();
+	});
+
 	it('offers to leave the deck only to participants who are not the owner', async () => {
 		renderApp('/decks/d1');
 		expect(await screen.findByRole('button', { name: 'Sair do baralho' })).toBeInTheDocument();

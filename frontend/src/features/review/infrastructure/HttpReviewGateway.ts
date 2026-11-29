@@ -1,7 +1,7 @@
 import { ApiError } from '../../../shared/http/ApiError';
 import { httpClient } from '../../../shared/http/httpClient';
 import type { ReviewGateway } from '../application/ReviewGateway';
-import { StudyDeckNotFoundError, StudyFlashcardNotFoundError } from '../domain/errors';
+import { StudyDeckNotFoundError, StudyFlashcardNotFoundError, StudyNotParticipantError } from '../domain/errors';
 import type { ReviewGrade } from '../domain/ReviewGrade';
 import type { RankingEntry } from '../domain/RankingEntry';
 import type { ReviewResult } from '../domain/ReviewResult';
@@ -29,6 +29,9 @@ export class HttpReviewGateway implements ReviewGateway {
 		} catch (error) {
 			if (error instanceof ApiError && (error.status === 404 || error.status === 400)) {
 				throw new StudyDeckNotFoundError();
+			}
+			if (error instanceof ApiError && error.status === 403) {
+				throw new StudyNotParticipantError();
 			}
 			throw error;
 		}

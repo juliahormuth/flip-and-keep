@@ -10,6 +10,7 @@ import br.com.memdeck.deck.domain.DeckNotFoundException;
 import br.com.memdeck.deck.domain.DeckRole;
 import br.com.memdeck.deck.domain.NotDeckEditorException;
 import br.com.memdeck.deck.domain.NotDeckOwnerException;
+import br.com.memdeck.deck.domain.NotDeckParticipantException;
 
 @Component
 public class DeckAccessFinder {
@@ -30,6 +31,14 @@ public class DeckAccessFinder {
 			throw new DeckNotFoundException(deckId);
 		}
 		return new DeckAccess(deck, role);
+	}
+
+	public DeckAccess participating(UUID deckId, UUID userId) {
+		DeckAccess access = viewable(deckId, userId);
+		if (access.role() == null) {
+			throw new NotDeckParticipantException(deckId);
+		}
+		return access;
 	}
 
 	public DeckAccess editable(UUID deckId, UUID userId) {
