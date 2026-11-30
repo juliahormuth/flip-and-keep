@@ -6,7 +6,7 @@ export const PASSWORD_MAX_LENGTH = 128;
 const EMAIL_PATTERN = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
 export type RegistrationField = 'name' | 'username' | 'email' | 'password';
-export type FieldErrorCode = 'blank' | 'too_long' | 'too_short' | 'invalid';
+export type FieldErrorCode = 'blank' | 'too_long' | 'too_short' | 'invalid' | 'misplaced_dot';
 export type FieldErrors = Partial<Record<RegistrationField, FieldErrorCode>>;
 
 export function validateName(name: string): FieldErrorCode | null {
@@ -22,7 +22,10 @@ export function validateUsername(username: string): FieldErrorCode | null {
 	if (normalized.length === 0) {
 		return 'blank';
 	}
-	return /^[a-z0-9._]{3,20}$/.test(normalized) ? null : 'invalid';
+	if (!/^[a-z0-9._]{3,20}$/.test(normalized)) {
+		return 'invalid';
+	}
+	return /^\.|\.$|\.\./.test(normalized) ? 'misplaced_dot' : null;
 }
 
 export function validateEmail(email: string): FieldErrorCode | null {

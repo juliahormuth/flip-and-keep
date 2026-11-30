@@ -11,6 +11,7 @@ public class User {
 	public static final int EMAIL_MAX_LENGTH = 254;
 
 	private static final Pattern USERNAME = Pattern.compile("^[a-z0-9._]{3,20}$");
+	private static final Pattern MISPLACED_DOT = Pattern.compile("^\\.|\\.$|\\.\\.");
 	private static final Pattern EMAIL = Pattern.compile("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$");
 
 	private final UUID id;
@@ -81,6 +82,9 @@ public class User {
 		}
 		if (!USERNAME.matcher(normalized).matches()) {
 			throw new InvalidUserException("Username must have 3 to 20 letters, numbers, dots or underscores");
+		}
+		if (MISPLACED_DOT.matcher(normalized).find()) {
+			throw new InvalidUserException("Username dots cannot be at either end or next to each other");
 		}
 		return normalized;
 	}

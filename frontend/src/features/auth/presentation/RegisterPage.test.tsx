@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
@@ -15,14 +15,38 @@ async function fillAndSubmit(name: string, email: string, password: string) {
 }
 
 describe('RegisterPage', () => {
-	it('validates every field before sending anything', async () => {
+	it('marks each wrong field as soon as it is left and keeps the button disabled', async () => {
 		renderApp('/register');
+		const name = await screen.findByLabelText('Nome');
 
-		await fillAndSubmit('', 'not-an-email', 'short');
+		await userEvent.click(name);
+		await userEvent.type(screen.getByLabelText('Nome de usuário'), 'with space');
+		await userEvent.type(screen.getByLabelText('E-mail'), 'not-an-email');
+		await userEvent.type(screen.getByLabelText('Senha'), 'short');
+		await userEvent.tab();
 
 		expect(await screen.findByText('Informe seu nome.')).toBeInTheDocument();
+		expect(screen.getByText('Use de 3 a 20 letras sem acento, números, ponto ou sublinhado.')).toBeInTheDocument();
 		expect(screen.getByText('Informe um e-mail válido.')).toBeInTheDocument();
 		expect(screen.getByText('A senha deve ter pelo menos 8 caracteres.')).toBeInTheDocument();
+		expect(screen.getByLabelText('E-mail')).toBeInvalid();
+		expect(screen.getByRole('button', { name: 'Criar conta' })).toBeDisabled();
+	});
+
+	it('enables the button only while every field is valid', async () => {
+		renderApp('/register');
+		const button = await screen.findByRole('button', { name: 'Criar conta' });
+		expect(button).toBeDisabled();
+
+		await userEvent.type(screen.getByLabelText('Nome'), 'Julia');
+		await userEvent.type(screen.getByLabelText('Nome de usuário'), 'julia');
+		await userEvent.type(screen.getByLabelText('E-mail'), 'julia@example.com');
+		await userEvent.type(screen.getByLabelText('Senha'), 'correct-horse');
+		await waitFor(() => expect(button).toBeEnabled());
+
+		await userEvent.type(screen.getByLabelText('Nome de usuário'), '.');
+
+		await waitFor(() => expect(button).toBeDisabled());
 	});
 
 	it('warns when the email is already registered', async () => {
@@ -52,6 +76,13 @@ describe('RegisterPage', () => {
 
 		expect(await screen.findByRole('heading', { name: 'Início' })).toBeInTheDocument();
 		expect(calls).toEqual(['register', 'login']);
+	});
+
+	it('describes the username rules in a tooltip next to the field', async () => {
+		renderApp('/register');
+
+		expect(await screen.findByRole('button', { name: 'Ver regras' })).toHaveAccessibleDescription(/Sem espaços/);
+		expect(screen.getByLabelText('Nome de usuário')).toHaveAccessibleDescription(/Sem espaços/);
 	});
 
 	it('links back to the login page', async () => {

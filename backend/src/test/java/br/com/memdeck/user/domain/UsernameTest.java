@@ -16,9 +16,15 @@ class UsernameTest {
 	}
 
 	@ParameterizedTest
-	@ValueSource(strings = { "abc", "a.b_c", "user123", "abcdefghij0123456789" })
+	@ValueSource(strings = { "abc", "a.b_c", "_abc_", "a__b", "a.b.c", "user123", "abcdefghij0123456789" })
 	void acceptsLettersNumbersDotsAndUnderscores(String username) {
 		assertThat(User.normalizeUsername(username)).isEqualTo(username);
+	}
+
+	@ParameterizedTest
+	@ValueSource(strings = { ".abc", "abc.", "a..b", "@.abc" })
+	void rejectsDotsAtEitherEndOrNextToEachOther(String username) {
+		assertThatThrownBy(() -> User.normalizeUsername(username)).isInstanceOf(InvalidUserException.class);
 	}
 
 	@ParameterizedTest

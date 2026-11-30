@@ -17,7 +17,16 @@ export const nameMessages: Partial<Record<FieldErrorCode, string>> = {
 export const usernameMessages: Partial<Record<FieldErrorCode, string>> = {
 	blank: 'Informe um nome de usuário.',
 	invalid: 'Use de 3 a 20 letras sem acento, números, ponto ou sublinhado.',
+	misplaced_dot: 'O ponto não pode ficar no começo, no fim nem repetido em sequência.',
 };
+
+export const usernameRules = [
+	'De 3 a 20 caracteres',
+	'Letras sem acento, números, ponto (.) e sublinhado (_)',
+	'Sem espaços',
+	'O ponto não pode ficar no começo, no fim nem repetido em sequência',
+	'Letras maiúsculas viram minúsculas',
+];
 
 export const emailMessages: Partial<Record<FieldErrorCode, string>> = {
 	blank: 'Informe o e-mail.',

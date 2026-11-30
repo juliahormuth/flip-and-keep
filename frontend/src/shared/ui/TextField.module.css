@@ -10,6 +10,58 @@
 	color: var(--color-navy);
 }
 
+.labelRow {
+	position: relative;
+	display: flex;
+	gap: 6px;
+	align-items: center;
+}
+
+.helpArea {
+	display: flex;
+}
+
+.helpToggle {
+	display: grid;
+	place-items: center;
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	margin-block: -3px;
+	color: var(--color-blue);
+	cursor: help;
+	background: none;
+	border: 0;
+	border-radius: 50%;
+}
+
+.help {
+	position: absolute;
+	top: 100%;
+	left: 0;
+	z-index: 1;
+	display: none;
+	width: max-content;
+	max-width: 100%;
+	padding: 10px 14px;
+	font-size: 0.875rem;
+	color: var(--color-white);
+	background: var(--color-navy);
+	border-radius: var(--radius-field);
+}
+
+.helpArea:hover .help,
+.helpArea:focus-within .help {
+	display: block;
+}
+
+.help ul {
+	display: block;
+	padding-left: 18px;
+	margin: 0;
+	list-style: disc;
+}
+
 .control {
 	display: flex;
 	gap: 8px;

@@ -27,12 +27,16 @@ describe('validateName', () => {
 });
 
 describe('validateUsername', () => {
-	it.each(['marcia', '@Marcia', 'a.b_c', 'abc'])('accepts %s', (username) => {
+	it.each(['marcia', '@Marcia', 'a.b_c', 'a.b.c', '_abc_', 'abc'])('accepts %s', (username) => {
 		expect(validateUsername(username)).toBeNull();
 	});
 
 	it.each(['ab', 'with space', 'márcia', 'a-b', 'julia@example.com', 'a'.repeat(21)])('rejects %s', (username) => {
 		expect(validateUsername(username)).toBe('invalid');
+	});
+
+	it.each(['.abc', 'abc.', 'a..b', '@.abc'])('rejects the misplaced dot in %s', (username) => {
+		expect(validateUsername(username)).toBe('misplaced_dot');
 	});
 });
 

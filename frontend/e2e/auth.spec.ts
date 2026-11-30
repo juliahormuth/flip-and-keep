@@ -17,17 +17,31 @@ test('registering creates the account and lands on the home page with the menu',
 	await expect(page.getByRole('button', { name: 'Sair' })).toBeVisible();
 });
 
-test('registration rejects invalid fields without leaving the page', async ({ page }) => {
+test('registration marks invalid fields and cannot be sent', async ({ page }) => {
 	await page.goto('/register');
 
+	await page.getByLabel('Nome', { exact: true }).focus();
 	await page.getByLabel('E-mail').fill('not-an-email');
 	await page.getByLabel('Senha', { exact: true }).fill('short');
-	await page.getByRole('button', { name: 'Criar conta' }).click();
+	await page.getByLabel('Senha', { exact: true }).blur();
 
 	await expect(page.getByText('Informe seu nome.')).toBeVisible();
+	await expect(page.getByRole('button', { name: 'Criar conta' })).toBeDisabled();
 	await expect(page.getByText('Informe um e-mail válido.')).toBeVisible();
 	await expect(page.getByText('A senha deve ter pelo menos 8 caracteres.')).toBeVisible();
 	await expect(page).toHaveURL(/\/register$/);
+});
+
+test('the username rules appear when pointing at the information icon', async ({ page }) => {
+	await page.goto('/register');
+	const rules = page.getByRole('tooltip');
+	await expect(rules).toBeHidden();
+
+	await page.getByRole('button', { name: 'Ver regras' }).hover();
+	await expect(rules).toContainText('Sem espaços');
+
+	await page.getByRole('heading', { name: 'Criar conta' }).hover();
+	await expect(rules).toBeHidden();
 });
 
 test('registering an email that already exists shows an error', async ({ page }) => {
