@@ -36,6 +36,37 @@ describe('HomePage', () => {
 		expect(within(joined!).getByText('Leitor')).toBeInTheDocument();
 	});
 
+	it('filters the decks by the ones I created and the ones shared with me', async () => {
+		const owned = { ...english, id: 'd2', role: 'OWNER' };
+		const shared = { ...anatomy, id: 'd1', role: 'READER' };
+		server.use(http.get('*/api/decks', () => HttpResponse.json([owned, shared])));
+		renderApp('/');
+		const list = () => screen.getByRole('list', { name: 'Seus baralhos' });
+
+		await screen.findByRole('list', { name: 'Seus baralhos' });
+		expect(screen.getByRole('button', { name: 'Todos' })).toHaveAttribute('aria-pressed', 'true');
+
+		await userEvent.click(screen.getByRole('button', { name: 'Criados por mim' }));
+		expect(within(list()).getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent)).toEqual(['English']);
+		expect(screen.getByText('1 baralho')).toBeInTheDocument();
+
+		await userEvent.click(screen.getByRole('button', { name: 'Compartilhados comigo' }));
+		expect(within(list()).getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent)).toEqual(['Anatomia']);
+
+		await userEvent.click(screen.getByRole('button', { name: 'Todos' }));
+		expect(within(list()).getAllByRole('heading', { level: 2 })).toHaveLength(2);
+	});
+
+	it('says so when no deck matches the filter', async () => {
+		server.use(http.get('*/api/decks', () => HttpResponse.json([{ ...english, role: 'OWNER' }])));
+		renderApp('/');
+
+		await userEvent.click(await screen.findByRole('button', { name: 'Compartilhados comigo' }));
+
+		expect(screen.getByText('Nenhum baralho nesta categoria.')).toBeInTheDocument();
+		expect(screen.queryByRole('list', { name: 'Seus baralhos' })).not.toBeInTheDocument();
+	});
+
 	it('shows how many decks there are', async () => {
 		server.use(http.get('*/api/decks', () => HttpResponse.json([english, anatomy])));
 		renderApp('/');

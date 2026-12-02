@@ -58,3 +58,36 @@
 	align-items: flex-start;
 	gap: 12px;
 }
+
+.filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.filter {
+	min-height: 36px;
+	padding: 0 16px;
+	font-size: 0.875rem;
+	font-weight: 700;
+	color: var(--color-navy);
+	cursor: pointer;
+	background: var(--color-white);
+	border: 1.5px solid var(--color-blue-pastel);
+	border-radius: 999px;
+}
+
+.filter:hover {
+	background: var(--color-blue-pale);
+}
+
+.filterActive,
+.filterActive:hover {
+	color: var(--color-white);
+	background: var(--color-navy);
+	border-color: var(--color-navy);
+}
+
+.noMatch {
+	color: var(--color-blue-dark);
+}
