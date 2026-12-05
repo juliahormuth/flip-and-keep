@@ -1,8 +1,8 @@
-package br.com.memdeck.review.presentation;
+package br.com.flipkeep.review.presentation;
 
 import java.time.LocalDate;
 
-import br.com.memdeck.review.domain.ReviewSchedule;
+import br.com.flipkeep.review.domain.ReviewSchedule;
 
 public record ReviewResponse(LocalDate dueDate, int intervalDays) {
 

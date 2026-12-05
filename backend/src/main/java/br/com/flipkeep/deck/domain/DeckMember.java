@@ -1,4 +1,4 @@
-package br.com.memdeck.deck.domain;
+package br.com.flipkeep.deck.domain;
 
 import java.time.Instant;
 import java.util.UUID;

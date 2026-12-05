@@ -1,10 +1,10 @@
-package br.com.memdeck.friendship.presentation;
+package br.com.flipkeep.friendship.presentation;
 
-import static br.com.memdeck.AuthTestSupport.csrfCookie;
-import static br.com.memdeck.AuthTestSupport.registerAndLogin;
-import static br.com.memdeck.AuthTestSupport.uniqueEmail;
-import static br.com.memdeck.AuthTestSupport.usernameOf;
-import static br.com.memdeck.AuthTestSupport.withCsrf;
+import static br.com.flipkeep.AuthTestSupport.csrfCookie;
+import static br.com.flipkeep.AuthTestSupport.registerAndLogin;
+import static br.com.flipkeep.AuthTestSupport.uniqueEmail;
+import static br.com.flipkeep.AuthTestSupport.usernameOf;
+import static br.com.flipkeep.AuthTestSupport.withCsrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
@@ -19,9 +19,9 @@ import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
-import br.com.memdeck.AuthTestSupport.Session;
-import br.com.memdeck.TestcontainersConfiguration;
-import br.com.memdeck.friendship.application.SearchThrottle;
+import br.com.flipkeep.AuthTestSupport.Session;
+import br.com.flipkeep.TestcontainersConfiguration;
+import br.com.flipkeep.friendship.application.SearchThrottle;
 
 @SpringBootTest
 @AutoConfigureMockMvc

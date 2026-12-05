@@ -1,4 +1,4 @@
-package br.com.memdeck.profile.presentation;
+package br.com.flipkeep.profile.presentation;
 
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -7,9 +7,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import br.com.memdeck.profile.application.GetProfileUseCase;
-import br.com.memdeck.profile.application.UpdateProfileUseCase;
-import br.com.memdeck.security.AuthenticatedUser;
+import br.com.flipkeep.profile.application.GetProfileUseCase;
+import br.com.flipkeep.profile.application.UpdateProfileUseCase;
+import br.com.flipkeep.security.AuthenticatedUser;
 import jakarta.validation.Valid;
 
 @RestController

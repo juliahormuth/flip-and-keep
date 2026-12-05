@@ -1,4 +1,4 @@
-package br.com.memdeck.deck.application;
+package br.com.flipkeep.deck.application;
 
 import java.util.Collection;
 import java.util.Comparator;
@@ -9,8 +9,8 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
-import br.com.memdeck.deck.domain.Deck;
-import br.com.memdeck.deck.domain.Visibility;
+import br.com.flipkeep.deck.domain.Deck;
+import br.com.flipkeep.deck.domain.Visibility;
 
 public class InMemoryDeckGateway implements DeckGateway {
 

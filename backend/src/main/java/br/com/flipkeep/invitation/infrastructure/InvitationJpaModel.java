@@ -1,10 +1,10 @@
-package br.com.memdeck.invitation.infrastructure;
+package br.com.flipkeep.invitation.infrastructure;
 
 import java.time.Instant;
 import java.util.UUID;
 
-import br.com.memdeck.deck.domain.DeckRole;
-import br.com.memdeck.invitation.domain.InvitationStatus;
+import br.com.flipkeep.deck.domain.DeckRole;
+import br.com.flipkeep.invitation.domain.InvitationStatus;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;

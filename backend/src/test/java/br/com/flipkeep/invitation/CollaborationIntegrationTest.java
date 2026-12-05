@@ -1,8 +1,8 @@
-package br.com.memdeck.invitation;
+package br.com.flipkeep.invitation;
 
-import static br.com.memdeck.AuthTestSupport.registerAndLogin;
-import static br.com.memdeck.AuthTestSupport.uniqueEmail;
-import static br.com.memdeck.AuthTestSupport.withCsrf;
+import static br.com.flipkeep.AuthTestSupport.registerAndLogin;
+import static br.com.flipkeep.AuthTestSupport.uniqueEmail;
+import static br.com.flipkeep.AuthTestSupport.withCsrf;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -26,8 +26,8 @@ import org.springframework.test.web.servlet.ResultActions;
 
 import com.jayway.jsonpath.JsonPath;
 
-import br.com.memdeck.AuthTestSupport.Session;
-import br.com.memdeck.TestcontainersConfiguration;
+import br.com.flipkeep.AuthTestSupport.Session;
+import br.com.flipkeep.TestcontainersConfiguration;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -51,7 +51,7 @@ class CollaborationIntegrationTest {
 		return mockMvc.perform(withCsrf(post("/api/decks/" + deckId + "/invitations").cookie(owner.session())
 				.contentType(MediaType.APPLICATION_JSON)
 				.content("{\"username\":\"%s\",\"role\":\"%s\"}"
-						.formatted(email.contains("@") ? br.com.memdeck.AuthTestSupport.usernameOf(email) : email, role)), owner.csrf()));
+						.formatted(email.contains("@") ? br.com.flipkeep.AuthTestSupport.usernameOf(email) : email, role)), owner.csrf()));
 	}
 
 	private String firstInvitationId(Session guest) throws Exception {

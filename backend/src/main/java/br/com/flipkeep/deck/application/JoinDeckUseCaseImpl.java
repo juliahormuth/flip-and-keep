@@ -1,12 +1,12 @@
-package br.com.memdeck.deck.application;
+package br.com.flipkeep.deck.application;
 
 import java.util.UUID;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import br.com.memdeck.deck.domain.AlreadyDeckMemberException;
-import br.com.memdeck.deck.domain.DeckMember;
+import br.com.flipkeep.deck.domain.AlreadyDeckMemberException;
+import br.com.flipkeep.deck.domain.DeckMember;
 
 @Service
 @Transactional

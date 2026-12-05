@@ -1,4 +1,4 @@
-package br.com.memdeck.review.presentation;
+package br.com.flipkeep.review.presentation;
 
 import java.util.List;
 import java.util.UUID;
@@ -11,10 +11,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import br.com.memdeck.review.application.GetDeckRankingUseCase;
-import br.com.memdeck.review.application.ListStudyQueueUseCase;
-import br.com.memdeck.review.application.RecordReviewUseCase;
-import br.com.memdeck.security.AuthenticatedUser;
+import br.com.flipkeep.review.application.GetDeckRankingUseCase;
+import br.com.flipkeep.review.application.ListStudyQueueUseCase;
+import br.com.flipkeep.review.application.RecordReviewUseCase;
+import br.com.flipkeep.security.AuthenticatedUser;
 import jakarta.validation.Valid;
 
 @RestController

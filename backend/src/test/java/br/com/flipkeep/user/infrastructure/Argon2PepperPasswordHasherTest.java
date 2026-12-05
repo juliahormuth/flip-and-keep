@@ -1,4 +1,4 @@
-package br.com.memdeck.user.infrastructure;
+package br.com.flipkeep.user.infrastructure;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;

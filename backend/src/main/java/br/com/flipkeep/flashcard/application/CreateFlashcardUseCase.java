@@ -1,6 +1,6 @@
-package br.com.memdeck.flashcard.application;
+package br.com.flipkeep.flashcard.application;
 
-import br.com.memdeck.flashcard.domain.Flashcard;
+import br.com.flipkeep.flashcard.domain.Flashcard;
 
 public interface CreateFlashcardUseCase {
 

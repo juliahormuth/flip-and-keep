@@ -1,4 +1,4 @@
-package br.com.memdeck.deck.presentation;
+package br.com.flipkeep.deck.presentation;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
@@ -32,25 +32,25 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
-import br.com.memdeck.deck.application.CreateDeckCommand;
-import br.com.memdeck.deck.application.CreateDeckUseCase;
-import br.com.memdeck.deck.application.DeleteDeckUseCase;
-import br.com.memdeck.deck.application.DeckView;
-import br.com.memdeck.deck.application.GetDeckUseCase;
-import br.com.memdeck.deck.application.JoinDeckUseCase;
-import br.com.memdeck.deck.application.SearchPublicDecksUseCase;
-import br.com.memdeck.deck.domain.AlreadyDeckMemberException;
-import br.com.memdeck.deck.domain.DeckRole;
-import br.com.memdeck.deck.application.ListMyDecksUseCase;
-import br.com.memdeck.deck.application.UpdateDeckUseCase;
-import br.com.memdeck.deck.domain.Deck;
-import br.com.memdeck.deck.domain.DeckNotFoundException;
-import br.com.memdeck.deck.application.UpdateDeckCommand;
-import br.com.memdeck.deck.domain.InvalidDeckException;
-import br.com.memdeck.deck.domain.NotDeckOwnerException;
-import br.com.memdeck.deck.domain.Visibility;
-import br.com.memdeck.security.AuthenticatedUser;
-import br.com.memdeck.security.SecurityConfig;
+import br.com.flipkeep.deck.application.CreateDeckCommand;
+import br.com.flipkeep.deck.application.CreateDeckUseCase;
+import br.com.flipkeep.deck.application.DeleteDeckUseCase;
+import br.com.flipkeep.deck.application.DeckView;
+import br.com.flipkeep.deck.application.GetDeckUseCase;
+import br.com.flipkeep.deck.application.JoinDeckUseCase;
+import br.com.flipkeep.deck.application.SearchPublicDecksUseCase;
+import br.com.flipkeep.deck.domain.AlreadyDeckMemberException;
+import br.com.flipkeep.deck.domain.DeckRole;
+import br.com.flipkeep.deck.application.ListMyDecksUseCase;
+import br.com.flipkeep.deck.application.UpdateDeckUseCase;
+import br.com.flipkeep.deck.domain.Deck;
+import br.com.flipkeep.deck.domain.DeckNotFoundException;
+import br.com.flipkeep.deck.application.UpdateDeckCommand;
+import br.com.flipkeep.deck.domain.InvalidDeckException;
+import br.com.flipkeep.deck.domain.NotDeckOwnerException;
+import br.com.flipkeep.deck.domain.Visibility;
+import br.com.flipkeep.security.AuthenticatedUser;
+import br.com.flipkeep.security.SecurityConfig;
 
 @WebMvcTest(DeckController.class)
 @Import(SecurityConfig.class)

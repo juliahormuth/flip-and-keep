@@ -1,4 +1,4 @@
-package br.com.memdeck.deck.presentation;
+package br.com.flipkeep.deck.presentation;
 
 import java.util.List;
 import java.util.UUID;
@@ -11,10 +11,10 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import br.com.memdeck.deck.application.LeaveDeckUseCase;
-import br.com.memdeck.deck.application.ListDeckMembersUseCase;
-import br.com.memdeck.deck.application.RemoveDeckMemberUseCase;
-import br.com.memdeck.security.AuthenticatedUser;
+import br.com.flipkeep.deck.application.LeaveDeckUseCase;
+import br.com.flipkeep.deck.application.ListDeckMembersUseCase;
+import br.com.flipkeep.deck.application.RemoveDeckMemberUseCase;
+import br.com.flipkeep.security.AuthenticatedUser;
 
 @RestController
 @RequestMapping("/api/decks/{deckId}/members")

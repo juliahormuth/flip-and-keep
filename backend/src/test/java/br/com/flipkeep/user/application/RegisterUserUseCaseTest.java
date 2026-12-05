@@ -1,13 +1,13 @@
-package br.com.memdeck.user.application;
+package br.com.flipkeep.user.application;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import org.junit.jupiter.api.Test;
 
-import br.com.memdeck.user.domain.EmailAlreadyRegisteredException;
-import br.com.memdeck.user.domain.InvalidUserException;
-import br.com.memdeck.user.domain.User;
+import br.com.flipkeep.user.domain.EmailAlreadyRegisteredException;
+import br.com.flipkeep.user.domain.InvalidUserException;
+import br.com.flipkeep.user.domain.User;
 
 class RegisterUserUseCaseTest {
 

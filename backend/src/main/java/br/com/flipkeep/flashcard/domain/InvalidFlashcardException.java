@@ -1,4 +1,4 @@
-package br.com.memdeck.flashcard.domain;
+package br.com.flipkeep.flashcard.domain;
 
 public class InvalidFlashcardException extends RuntimeException {
 

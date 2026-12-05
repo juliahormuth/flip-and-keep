@@ -1,4 +1,4 @@
-package br.com.memdeck.deck.presentation;
+package br.com.flipkeep.deck.presentation;
 
 import java.net.URI;
 import java.util.List;
@@ -19,15 +19,15 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
-import br.com.memdeck.deck.application.CreateDeckUseCase;
-import br.com.memdeck.deck.application.DeleteDeckUseCase;
-import br.com.memdeck.deck.application.GetDeckUseCase;
-import br.com.memdeck.deck.application.JoinDeckUseCase;
-import br.com.memdeck.deck.application.ListMyDecksUseCase;
-import br.com.memdeck.deck.application.SearchPublicDecksUseCase;
-import br.com.memdeck.deck.application.UpdateDeckUseCase;
-import br.com.memdeck.deck.domain.Deck;
-import br.com.memdeck.security.AuthenticatedUser;
+import br.com.flipkeep.deck.application.CreateDeckUseCase;
+import br.com.flipkeep.deck.application.DeleteDeckUseCase;
+import br.com.flipkeep.deck.application.GetDeckUseCase;
+import br.com.flipkeep.deck.application.JoinDeckUseCase;
+import br.com.flipkeep.deck.application.ListMyDecksUseCase;
+import br.com.flipkeep.deck.application.SearchPublicDecksUseCase;
+import br.com.flipkeep.deck.application.UpdateDeckUseCase;
+import br.com.flipkeep.deck.domain.Deck;
+import br.com.flipkeep.security.AuthenticatedUser;
 import jakarta.validation.Valid;
 
 @RestController

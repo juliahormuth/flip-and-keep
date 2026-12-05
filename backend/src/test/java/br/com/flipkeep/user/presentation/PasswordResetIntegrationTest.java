@@ -1,10 +1,10 @@
-package br.com.memdeck.user.presentation;
+package br.com.flipkeep.user.presentation;
 
-import static br.com.memdeck.AuthTestSupport.PASSWORD;
-import static br.com.memdeck.AuthTestSupport.csrfCookie;
-import static br.com.memdeck.AuthTestSupport.registerAndLogin;
-import static br.com.memdeck.AuthTestSupport.uniqueEmail;
-import static br.com.memdeck.AuthTestSupport.withCsrf;
+import static br.com.flipkeep.AuthTestSupport.PASSWORD;
+import static br.com.flipkeep.AuthTestSupport.csrfCookie;
+import static br.com.flipkeep.AuthTestSupport.registerAndLogin;
+import static br.com.flipkeep.AuthTestSupport.uniqueEmail;
+import static br.com.flipkeep.AuthTestSupport.withCsrf;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
@@ -26,9 +26,9 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 
-import br.com.memdeck.AuthTestSupport.Session;
-import br.com.memdeck.TestcontainersConfiguration;
-import br.com.memdeck.user.application.PasswordResetMailer;
+import br.com.flipkeep.AuthTestSupport.Session;
+import br.com.flipkeep.TestcontainersConfiguration;
+import br.com.flipkeep.user.application.PasswordResetMailer;
 import jakarta.servlet.http.Cookie;
 
 @SpringBootTest

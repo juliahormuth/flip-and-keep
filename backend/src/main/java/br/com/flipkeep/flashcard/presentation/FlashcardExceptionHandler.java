@@ -1,15 +1,15 @@
-package br.com.memdeck.flashcard.presentation;
+package br.com.flipkeep.flashcard.presentation;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-import br.com.memdeck.deck.domain.DeckNotFoundException;
-import br.com.memdeck.flashcard.domain.FlashcardNotFoundException;
-import br.com.memdeck.flashcard.domain.InvalidFlashcardException;
-import br.com.memdeck.deck.domain.NotDeckEditorException;
-import br.com.memdeck.deck.domain.NotDeckOwnerException;
+import br.com.flipkeep.deck.domain.DeckNotFoundException;
+import br.com.flipkeep.flashcard.domain.FlashcardNotFoundException;
+import br.com.flipkeep.flashcard.domain.InvalidFlashcardException;
+import br.com.flipkeep.deck.domain.NotDeckEditorException;
+import br.com.flipkeep.deck.domain.NotDeckOwnerException;
 
 @RestControllerAdvice(assignableTypes = FlashcardController.class)
 class FlashcardExceptionHandler {

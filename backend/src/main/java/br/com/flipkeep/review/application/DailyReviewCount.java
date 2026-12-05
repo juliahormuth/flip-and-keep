@@ -1,4 +1,4 @@
-package br.com.memdeck.review.application;
+package br.com.flipkeep.review.application;
 
 import java.time.LocalDate;
 import java.util.UUID;

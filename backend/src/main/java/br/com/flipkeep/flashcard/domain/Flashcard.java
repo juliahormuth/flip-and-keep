@@ -1,4 +1,4 @@
-package br.com.memdeck.flashcard.domain;
+package br.com.flipkeep.flashcard.domain;
 
 import java.time.Instant;
 import java.util.UUID;

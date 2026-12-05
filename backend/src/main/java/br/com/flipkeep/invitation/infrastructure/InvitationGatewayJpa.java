@@ -1,4 +1,4 @@
-package br.com.memdeck.invitation.infrastructure;
+package br.com.flipkeep.invitation.infrastructure;
 
 import java.util.List;
 import java.util.Optional;
@@ -6,9 +6,9 @@ import java.util.UUID;
 
 import org.springframework.stereotype.Component;
 
-import br.com.memdeck.invitation.application.InvitationGateway;
-import br.com.memdeck.invitation.domain.Invitation;
-import br.com.memdeck.invitation.domain.InvitationStatus;
+import br.com.flipkeep.invitation.application.InvitationGateway;
+import br.com.flipkeep.invitation.domain.Invitation;
+import br.com.flipkeep.invitation.domain.InvitationStatus;
 
 @Component
 class InvitationGatewayJpa implements InvitationGateway {

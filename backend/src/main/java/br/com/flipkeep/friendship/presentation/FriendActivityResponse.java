@@ -1,10 +1,10 @@
-package br.com.memdeck.friendship.presentation;
+package br.com.flipkeep.friendship.presentation;
 
 import java.time.LocalDate;
 import java.util.UUID;
 
-import br.com.memdeck.friendship.application.FriendActivity;
-import br.com.memdeck.user.domain.Avatar;
+import br.com.flipkeep.friendship.application.FriendActivity;
+import br.com.flipkeep.user.domain.Avatar;
 
 public record FriendActivityResponse(UUID userId, String name, Avatar avatar, LocalDate day, long reviewedFlashcards) {
 

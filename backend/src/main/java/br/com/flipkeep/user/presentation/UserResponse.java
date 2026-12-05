@@ -1,9 +1,9 @@
-package br.com.memdeck.user.presentation;
+package br.com.flipkeep.user.presentation;
 
 import java.time.Instant;
 import java.util.UUID;
 
-import br.com.memdeck.user.domain.User;
+import br.com.flipkeep.user.domain.User;
 
 public record UserResponse(UUID id, String name, String username, String email, Instant createdAt) {
 

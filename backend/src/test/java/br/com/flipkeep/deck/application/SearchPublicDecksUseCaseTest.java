@@ -1,4 +1,4 @@
-package br.com.memdeck.deck.application;
+package br.com.flipkeep.deck.application;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -8,10 +8,10 @@ import java.util.stream.IntStream;
 
 import org.junit.jupiter.api.Test;
 
-import br.com.memdeck.deck.domain.Deck;
-import br.com.memdeck.deck.domain.DeckMember;
-import br.com.memdeck.deck.domain.DeckRole;
-import br.com.memdeck.deck.domain.Visibility;
+import br.com.flipkeep.deck.domain.Deck;
+import br.com.flipkeep.deck.domain.DeckMember;
+import br.com.flipkeep.deck.domain.DeckRole;
+import br.com.flipkeep.deck.domain.Visibility;
 
 class SearchPublicDecksUseCaseTest {
 

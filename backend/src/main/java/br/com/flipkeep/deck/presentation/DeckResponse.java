@@ -1,12 +1,12 @@
-package br.com.memdeck.deck.presentation;
+package br.com.flipkeep.deck.presentation;
 
 import java.time.Instant;
 import java.util.UUID;
 
-import br.com.memdeck.deck.application.DeckView;
-import br.com.memdeck.deck.domain.Deck;
-import br.com.memdeck.deck.domain.DeckRole;
-import br.com.memdeck.deck.domain.Visibility;
+import br.com.flipkeep.deck.application.DeckView;
+import br.com.flipkeep.deck.domain.Deck;
+import br.com.flipkeep.deck.domain.DeckRole;
+import br.com.flipkeep.deck.domain.Visibility;
 
 public record DeckResponse(
 		UUID id,

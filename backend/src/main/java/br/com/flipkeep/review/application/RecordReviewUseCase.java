@@ -1,6 +1,6 @@
-package br.com.memdeck.review.application;
+package br.com.flipkeep.review.application;
 
-import br.com.memdeck.review.domain.ReviewSchedule;
+import br.com.flipkeep.review.domain.ReviewSchedule;
 
 public interface RecordReviewUseCase {
 

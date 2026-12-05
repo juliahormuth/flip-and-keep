@@ -1,4 +1,4 @@
-package br.com.memdeck.profile.presentation;
+package br.com.flipkeep.profile.presentation;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
@@ -27,15 +27,15 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
-import br.com.memdeck.profile.application.GetProfileUseCase;
-import br.com.memdeck.profile.application.ProfileView;
-import br.com.memdeck.profile.application.UpdateProfileCommand;
-import br.com.memdeck.profile.application.UpdateProfileUseCase;
-import br.com.memdeck.security.AuthenticatedUser;
-import br.com.memdeck.security.SecurityConfig;
-import br.com.memdeck.user.domain.Avatar;
-import br.com.memdeck.user.domain.InvalidUserException;
-import br.com.memdeck.user.domain.User;
+import br.com.flipkeep.profile.application.GetProfileUseCase;
+import br.com.flipkeep.profile.application.ProfileView;
+import br.com.flipkeep.profile.application.UpdateProfileCommand;
+import br.com.flipkeep.profile.application.UpdateProfileUseCase;
+import br.com.flipkeep.security.AuthenticatedUser;
+import br.com.flipkeep.security.SecurityConfig;
+import br.com.flipkeep.user.domain.Avatar;
+import br.com.flipkeep.user.domain.InvalidUserException;
+import br.com.flipkeep.user.domain.User;
 
 @WebMvcTest(ProfileController.class)
 @Import(SecurityConfig.class)

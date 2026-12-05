@@ -1,9 +1,9 @@
-package br.com.memdeck.flashcard;
+package br.com.flipkeep.flashcard;
 
-import static br.com.memdeck.AuthTestSupport.csrfCookie;
-import static br.com.memdeck.AuthTestSupport.registerAndLogin;
-import static br.com.memdeck.AuthTestSupport.uniqueEmail;
-import static br.com.memdeck.AuthTestSupport.withCsrf;
+import static br.com.flipkeep.AuthTestSupport.csrfCookie;
+import static br.com.flipkeep.AuthTestSupport.registerAndLogin;
+import static br.com.flipkeep.AuthTestSupport.uniqueEmail;
+import static br.com.flipkeep.AuthTestSupport.withCsrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -22,8 +22,8 @@ import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.MockMvc;
 
-import br.com.memdeck.AuthTestSupport.Session;
-import br.com.memdeck.TestcontainersConfiguration;
+import br.com.flipkeep.AuthTestSupport.Session;
+import br.com.flipkeep.TestcontainersConfiguration;
 
 @SpringBootTest
 @AutoConfigureMockMvc

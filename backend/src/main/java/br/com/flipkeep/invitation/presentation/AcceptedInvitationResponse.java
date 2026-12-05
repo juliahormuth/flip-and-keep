@@ -1,9 +1,9 @@
-package br.com.memdeck.invitation.presentation;
+package br.com.flipkeep.invitation.presentation;
 
 import java.util.UUID;
 
-import br.com.memdeck.deck.application.DeckView;
-import br.com.memdeck.deck.domain.DeckRole;
+import br.com.flipkeep.deck.application.DeckView;
+import br.com.flipkeep.deck.domain.DeckRole;
 
 public record AcceptedInvitationResponse(UUID deckId, DeckRole role) {
 

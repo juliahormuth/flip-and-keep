@@ -1,4 +1,4 @@
-package br.com.memdeck.deck.presentation;
+package br.com.flipkeep.deck.presentation;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doThrow;
@@ -26,17 +26,17 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
-import br.com.memdeck.deck.application.DeckMemberView;
-import br.com.memdeck.deck.application.LeaveDeckUseCase;
-import br.com.memdeck.deck.application.ListDeckMembersUseCase;
-import br.com.memdeck.deck.application.RemoveDeckMemberUseCase;
-import br.com.memdeck.deck.domain.DeckMemberNotFoundException;
-import br.com.memdeck.deck.domain.DeckNotFoundException;
-import br.com.memdeck.deck.domain.DeckRole;
-import br.com.memdeck.deck.domain.NotDeckOwnerException;
-import br.com.memdeck.deck.domain.OwnerCannotLeaveException;
-import br.com.memdeck.security.AuthenticatedUser;
-import br.com.memdeck.security.SecurityConfig;
+import br.com.flipkeep.deck.application.DeckMemberView;
+import br.com.flipkeep.deck.application.LeaveDeckUseCase;
+import br.com.flipkeep.deck.application.ListDeckMembersUseCase;
+import br.com.flipkeep.deck.application.RemoveDeckMemberUseCase;
+import br.com.flipkeep.deck.domain.DeckMemberNotFoundException;
+import br.com.flipkeep.deck.domain.DeckNotFoundException;
+import br.com.flipkeep.deck.domain.DeckRole;
+import br.com.flipkeep.deck.domain.NotDeckOwnerException;
+import br.com.flipkeep.deck.domain.OwnerCannotLeaveException;
+import br.com.flipkeep.security.AuthenticatedUser;
+import br.com.flipkeep.security.SecurityConfig;
 
 @WebMvcTest(DeckMemberController.class)
 @Import(SecurityConfig.class)

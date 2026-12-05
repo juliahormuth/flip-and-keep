@@ -1,4 +1,4 @@
-package br.com.memdeck.profile.application;
+package br.com.flipkeep.profile.application;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -11,14 +11,14 @@ import java.util.UUID;
 
 import org.junit.jupiter.api.Test;
 
-import br.com.memdeck.friendship.application.InMemoryFriendshipGateway;
-import br.com.memdeck.friendship.domain.Friendship;
-import br.com.memdeck.review.application.InMemoryReviewLogGateway;
-import br.com.memdeck.user.application.InMemoryUserGateway;
-import br.com.memdeck.user.domain.Avatar;
-import br.com.memdeck.user.domain.InvalidUserException;
-import br.com.memdeck.user.domain.User;
-import br.com.memdeck.user.domain.UserNotFoundException;
+import br.com.flipkeep.friendship.application.InMemoryFriendshipGateway;
+import br.com.flipkeep.friendship.domain.Friendship;
+import br.com.flipkeep.review.application.InMemoryReviewLogGateway;
+import br.com.flipkeep.user.application.InMemoryUserGateway;
+import br.com.flipkeep.user.domain.Avatar;
+import br.com.flipkeep.user.domain.InvalidUserException;
+import br.com.flipkeep.user.domain.User;
+import br.com.flipkeep.user.domain.UserNotFoundException;
 
 class ProfileUseCasesTest {
 

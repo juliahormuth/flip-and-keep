@@ -1,7 +1,7 @@
-package br.com.memdeck.deck.application;
+package br.com.flipkeep.deck.application;
 
-import br.com.memdeck.deck.domain.Deck;
-import br.com.memdeck.deck.domain.DeckRole;
+import br.com.flipkeep.deck.domain.Deck;
+import br.com.flipkeep.deck.domain.DeckRole;
 
 public record DeckAccess(Deck deck, DeckRole role) {
 

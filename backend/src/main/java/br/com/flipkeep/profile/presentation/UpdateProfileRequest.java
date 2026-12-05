@@ -1,9 +1,9 @@
-package br.com.memdeck.profile.presentation;
+package br.com.flipkeep.profile.presentation;
 
 import java.util.UUID;
 
-import br.com.memdeck.profile.application.UpdateProfileCommand;
-import br.com.memdeck.user.domain.Avatar;
+import br.com.flipkeep.profile.application.UpdateProfileCommand;
+import br.com.flipkeep.user.domain.Avatar;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;

@@ -1,7 +1,7 @@
-package br.com.memdeck.friendship.presentation;
+package br.com.flipkeep.friendship.presentation;
 
-import static br.com.memdeck.AuthTestSupport.registerAndLogin;
-import static br.com.memdeck.AuthTestSupport.uniqueEmail;
+import static br.com.flipkeep.AuthTestSupport.registerAndLogin;
+import static br.com.flipkeep.AuthTestSupport.uniqueEmail;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -19,8 +19,8 @@ import org.springframework.context.annotation.Import;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.MockMvc;
 
-import br.com.memdeck.AuthTestSupport.Session;
-import br.com.memdeck.TestcontainersConfiguration;
+import br.com.flipkeep.AuthTestSupport.Session;
+import br.com.flipkeep.TestcontainersConfiguration;
 
 @SpringBootTest
 @AutoConfigureMockMvc

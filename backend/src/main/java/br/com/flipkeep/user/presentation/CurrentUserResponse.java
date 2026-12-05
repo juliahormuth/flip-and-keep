@@ -1,4 +1,4 @@
-package br.com.memdeck.user.presentation;
+package br.com.flipkeep.user.presentation;
 
 import java.util.UUID;
 

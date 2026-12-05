@@ -1,4 +1,4 @@
-package br.com.memdeck.flashcard.presentation;
+package br.com.flipkeep.flashcard.presentation;
 
 import java.util.List;
 import java.util.UUID;
@@ -16,11 +16,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-import br.com.memdeck.flashcard.application.CreateFlashcardUseCase;
-import br.com.memdeck.flashcard.application.DeleteFlashcardUseCase;
-import br.com.memdeck.flashcard.application.ListDeckFlashcardsUseCase;
-import br.com.memdeck.flashcard.application.UpdateFlashcardUseCase;
-import br.com.memdeck.security.AuthenticatedUser;
+import br.com.flipkeep.flashcard.application.CreateFlashcardUseCase;
+import br.com.flipkeep.flashcard.application.DeleteFlashcardUseCase;
+import br.com.flipkeep.flashcard.application.ListDeckFlashcardsUseCase;
+import br.com.flipkeep.flashcard.application.UpdateFlashcardUseCase;
+import br.com.flipkeep.security.AuthenticatedUser;
 import jakarta.validation.Valid;
 
 @RestController

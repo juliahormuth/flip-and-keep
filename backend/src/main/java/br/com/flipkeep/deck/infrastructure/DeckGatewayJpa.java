@@ -1,4 +1,4 @@
-package br.com.memdeck.deck.infrastructure;
+package br.com.flipkeep.deck.infrastructure;
 
 import java.util.Collection;
 import java.util.List;
@@ -9,9 +9,9 @@ import java.util.UUID;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Component;
 
-import br.com.memdeck.deck.application.DeckGateway;
-import br.com.memdeck.deck.domain.Deck;
-import br.com.memdeck.deck.domain.Visibility;
+import br.com.flipkeep.deck.application.DeckGateway;
+import br.com.flipkeep.deck.domain.Deck;
+import br.com.flipkeep.deck.domain.Visibility;
 
 @Component
 class DeckGatewayJpa implements DeckGateway {

@@ -1,6 +1,6 @@
-package br.com.memdeck.flashcard.infrastructure;
+package br.com.flipkeep.flashcard.infrastructure;
 
-import br.com.memdeck.flashcard.domain.Flashcard;
+import br.com.flipkeep.flashcard.domain.Flashcard;
 
 final class FlashcardMapper {
 

@@ -1,4 +1,4 @@
-package br.com.memdeck.review.infrastructure;
+package br.com.flipkeep.review.infrastructure;
 
 import java.sql.Date;
 import java.time.LocalDate;
@@ -13,8 +13,8 @@ import java.util.UUID;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 
-import br.com.memdeck.review.application.DailyReviewCount;
-import br.com.memdeck.review.application.ReviewLogGateway;
+import br.com.flipkeep.review.application.DailyReviewCount;
+import br.com.flipkeep.review.application.ReviewLogGateway;
 
 @Component
 class ReviewLogGatewayJdbc implements ReviewLogGateway {

@@ -1,4 +1,4 @@
-package br.com.memdeck.user.presentation;
+package br.com.flipkeep.user.presentation;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verifyNoInteractions;
@@ -19,15 +19,15 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
-import br.com.memdeck.security.SecurityConfig;
-import br.com.memdeck.security.SessionAuthenticator;
-import br.com.memdeck.user.application.AuthenticateUserUseCase;
-import br.com.memdeck.user.application.RegisterUserUseCase;
-import br.com.memdeck.user.domain.EmailAlreadyRegisteredException;
-import br.com.memdeck.user.domain.InvalidCredentialsException;
-import br.com.memdeck.user.domain.InvalidUserException;
-import br.com.memdeck.user.domain.TooManyLoginAttemptsException;
-import br.com.memdeck.user.domain.User;
+import br.com.flipkeep.security.SecurityConfig;
+import br.com.flipkeep.security.SessionAuthenticator;
+import br.com.flipkeep.user.application.AuthenticateUserUseCase;
+import br.com.flipkeep.user.application.RegisterUserUseCase;
+import br.com.flipkeep.user.domain.EmailAlreadyRegisteredException;
+import br.com.flipkeep.user.domain.InvalidCredentialsException;
+import br.com.flipkeep.user.domain.InvalidUserException;
+import br.com.flipkeep.user.domain.TooManyLoginAttemptsException;
+import br.com.flipkeep.user.domain.User;
 
 @WebMvcTest(AuthController.class)
 @Import(SecurityConfig.class)

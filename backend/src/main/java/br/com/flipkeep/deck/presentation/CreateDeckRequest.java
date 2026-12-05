@@ -1,9 +1,9 @@
-package br.com.memdeck.deck.presentation;
+package br.com.flipkeep.deck.presentation;
 
 import java.util.UUID;
 
-import br.com.memdeck.deck.application.CreateDeckCommand;
-import br.com.memdeck.deck.domain.Visibility;
+import br.com.flipkeep.deck.application.CreateDeckCommand;
+import br.com.flipkeep.deck.domain.Visibility;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;

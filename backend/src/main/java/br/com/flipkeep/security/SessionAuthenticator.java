@@ -1,4 +1,4 @@
-package br.com.memdeck.security;
+package br.com.flipkeep.security;
 
 import java.util.List;
 

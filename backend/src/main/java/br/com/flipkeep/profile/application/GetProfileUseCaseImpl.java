@@ -1,4 +1,4 @@
-package br.com.memdeck.profile.application;
+package br.com.flipkeep.profile.application;
 
 import java.time.Clock;
 import java.time.LocalDate;
@@ -7,12 +7,12 @@ import java.util.UUID;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import br.com.memdeck.friendship.application.FriendshipGateway;
-import br.com.memdeck.review.application.ReviewLogGateway;
-import br.com.memdeck.review.domain.ReviewActivity;
-import br.com.memdeck.user.application.UserGateway;
-import br.com.memdeck.user.domain.User;
-import br.com.memdeck.user.domain.UserNotFoundException;
+import br.com.flipkeep.friendship.application.FriendshipGateway;
+import br.com.flipkeep.review.application.ReviewLogGateway;
+import br.com.flipkeep.review.domain.ReviewActivity;
+import br.com.flipkeep.user.application.UserGateway;
+import br.com.flipkeep.user.domain.User;
+import br.com.flipkeep.user.domain.UserNotFoundException;
 
 @Service
 @Transactional(readOnly = true)

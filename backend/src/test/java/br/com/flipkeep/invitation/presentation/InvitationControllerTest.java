@@ -1,4 +1,4 @@
-package br.com.memdeck.invitation.presentation;
+package br.com.flipkeep.invitation.presentation;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
@@ -30,25 +30,25 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
-import br.com.memdeck.deck.application.DeckView;
-import br.com.memdeck.deck.domain.Deck;
-import br.com.memdeck.deck.domain.DeckNotFoundException;
-import br.com.memdeck.deck.domain.DeckRole;
-import br.com.memdeck.deck.domain.NotDeckOwnerException;
-import br.com.memdeck.deck.domain.Visibility;
-import br.com.memdeck.invitation.application.AnswerInvitationUseCase;
-import br.com.memdeck.invitation.application.CancelInvitationUseCase;
-import br.com.memdeck.invitation.application.DeckInvitationView;
-import br.com.memdeck.invitation.application.InviteToDeckCommand;
-import br.com.memdeck.invitation.application.InviteToDeckUseCase;
-import br.com.memdeck.invitation.application.ListDeckInvitationsUseCase;
-import br.com.memdeck.invitation.application.ListMyInvitationsUseCase;
-import br.com.memdeck.invitation.application.MyInvitationView;
-import br.com.memdeck.invitation.domain.InvalidInvitationException;
-import br.com.memdeck.invitation.domain.InvitationNotFoundException;
-import br.com.memdeck.invitation.domain.InvitationNotPendingException;
-import br.com.memdeck.security.AuthenticatedUser;
-import br.com.memdeck.security.SecurityConfig;
+import br.com.flipkeep.deck.application.DeckView;
+import br.com.flipkeep.deck.domain.Deck;
+import br.com.flipkeep.deck.domain.DeckNotFoundException;
+import br.com.flipkeep.deck.domain.DeckRole;
+import br.com.flipkeep.deck.domain.NotDeckOwnerException;
+import br.com.flipkeep.deck.domain.Visibility;
+import br.com.flipkeep.invitation.application.AnswerInvitationUseCase;
+import br.com.flipkeep.invitation.application.CancelInvitationUseCase;
+import br.com.flipkeep.invitation.application.DeckInvitationView;
+import br.com.flipkeep.invitation.application.InviteToDeckCommand;
+import br.com.flipkeep.invitation.application.InviteToDeckUseCase;
+import br.com.flipkeep.invitation.application.ListDeckInvitationsUseCase;
+import br.com.flipkeep.invitation.application.ListMyInvitationsUseCase;
+import br.com.flipkeep.invitation.application.MyInvitationView;
+import br.com.flipkeep.invitation.domain.InvalidInvitationException;
+import br.com.flipkeep.invitation.domain.InvitationNotFoundException;
+import br.com.flipkeep.invitation.domain.InvitationNotPendingException;
+import br.com.flipkeep.security.AuthenticatedUser;
+import br.com.flipkeep.security.SecurityConfig;
 
 @WebMvcTest(InvitationController.class)
 @Import(SecurityConfig.class)

@@ -1,16 +1,16 @@
-package br.com.memdeck.invitation.application;
+package br.com.flipkeep.invitation.application;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import br.com.memdeck.deck.application.DeckAccessFinder;
-import br.com.memdeck.deck.application.DeckMemberGateway;
-import br.com.memdeck.deck.domain.DeckMember;
-import br.com.memdeck.invitation.domain.InvalidInvitationException;
-import br.com.memdeck.invitation.domain.Invitation;
-import br.com.memdeck.user.application.UserGateway;
-import br.com.memdeck.user.domain.InvalidUserException;
-import br.com.memdeck.user.domain.User;
+import br.com.flipkeep.deck.application.DeckAccessFinder;
+import br.com.flipkeep.deck.application.DeckMemberGateway;
+import br.com.flipkeep.deck.domain.DeckMember;
+import br.com.flipkeep.invitation.domain.InvalidInvitationException;
+import br.com.flipkeep.invitation.domain.Invitation;
+import br.com.flipkeep.user.application.UserGateway;
+import br.com.flipkeep.user.domain.InvalidUserException;
+import br.com.flipkeep.user.domain.User;
 
 @Service
 @Transactional

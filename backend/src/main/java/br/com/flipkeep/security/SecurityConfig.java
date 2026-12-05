@@ -1,4 +1,4 @@
-package br.com.memdeck.security;
+package br.com.flipkeep.security;
 
 import jakarta.servlet.DispatcherType;
 
@@ -55,7 +55,7 @@ public class SecurityConfig {
 	}
 
 	@Bean
-	CookieSerializer cookieSerializer(@Value("${memdeck.security.session-cookie-secure}") boolean secure) {
+	CookieSerializer cookieSerializer(@Value("${flipkeep.security.session-cookie-secure}") boolean secure) {
 		DefaultCookieSerializer serializer = new DefaultCookieSerializer();
 		serializer.setCookieName("SESSION");
 		serializer.setCookiePath("/");

@@ -1,4 +1,4 @@
-package br.com.memdeck.review.presentation;
+package br.com.flipkeep.review.presentation;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
@@ -28,21 +28,21 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
-import br.com.memdeck.deck.domain.DeckNotFoundException;
-import br.com.memdeck.flashcard.domain.Flashcard;
-import br.com.memdeck.flashcard.domain.FlashcardNotFoundException;
-import br.com.memdeck.deck.domain.NotDeckParticipantException;
-import br.com.memdeck.review.application.GetDeckRankingUseCase;
-import br.com.memdeck.review.application.RankingEntry;
-import br.com.memdeck.review.application.ListStudyQueueUseCase;
-import br.com.memdeck.user.domain.Avatar;
-import br.com.memdeck.review.application.RecordReviewCommand;
-import br.com.memdeck.review.application.RecordReviewUseCase;
-import br.com.memdeck.review.application.StudyCard;
-import br.com.memdeck.review.domain.ReviewGrade;
-import br.com.memdeck.review.domain.ReviewSchedule;
-import br.com.memdeck.security.AuthenticatedUser;
-import br.com.memdeck.security.SecurityConfig;
+import br.com.flipkeep.deck.domain.DeckNotFoundException;
+import br.com.flipkeep.flashcard.domain.Flashcard;
+import br.com.flipkeep.flashcard.domain.FlashcardNotFoundException;
+import br.com.flipkeep.deck.domain.NotDeckParticipantException;
+import br.com.flipkeep.review.application.GetDeckRankingUseCase;
+import br.com.flipkeep.review.application.RankingEntry;
+import br.com.flipkeep.review.application.ListStudyQueueUseCase;
+import br.com.flipkeep.user.domain.Avatar;
+import br.com.flipkeep.review.application.RecordReviewCommand;
+import br.com.flipkeep.review.application.RecordReviewUseCase;
+import br.com.flipkeep.review.application.StudyCard;
+import br.com.flipkeep.review.domain.ReviewGrade;
+import br.com.flipkeep.review.domain.ReviewSchedule;
+import br.com.flipkeep.security.AuthenticatedUser;
+import br.com.flipkeep.security.SecurityConfig;
 
 @WebMvcTest(ReviewController.class)
 @Import(SecurityConfig.class)

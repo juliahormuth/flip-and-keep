@@ -1,18 +1,18 @@
-package br.com.memdeck.invitation.application;
+package br.com.flipkeep.invitation.application;
 
 import java.util.UUID;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import br.com.memdeck.deck.application.DeckGateway;
-import br.com.memdeck.deck.application.DeckMemberGateway;
-import br.com.memdeck.deck.application.DeckView;
-import br.com.memdeck.deck.domain.Deck;
-import br.com.memdeck.deck.domain.DeckMember;
-import br.com.memdeck.deck.domain.DeckNotFoundException;
-import br.com.memdeck.invitation.domain.Invitation;
-import br.com.memdeck.invitation.domain.InvitationNotFoundException;
+import br.com.flipkeep.deck.application.DeckGateway;
+import br.com.flipkeep.deck.application.DeckMemberGateway;
+import br.com.flipkeep.deck.application.DeckView;
+import br.com.flipkeep.deck.domain.Deck;
+import br.com.flipkeep.deck.domain.DeckMember;
+import br.com.flipkeep.deck.domain.DeckNotFoundException;
+import br.com.flipkeep.invitation.domain.Invitation;
+import br.com.flipkeep.invitation.domain.InvitationNotFoundException;
 
 @Service
 @Transactional

@@ -1,9 +1,9 @@
-package br.com.memdeck.review.presentation;
+package br.com.flipkeep.review.presentation;
 
 import java.util.UUID;
 
-import br.com.memdeck.review.application.RankingEntry;
-import br.com.memdeck.user.domain.Avatar;
+import br.com.flipkeep.review.application.RankingEntry;
+import br.com.flipkeep.user.domain.Avatar;
 
 public record RankingEntryResponse(int position, UUID userId, String name, Avatar avatar, long reviewedFlashcards,
 		boolean me) {

@@ -1,4 +1,4 @@
-package br.com.memdeck.user.application;
+package br.com.flipkeep.user.application;
 
 import java.util.Collection;
 import java.util.HashMap;
@@ -7,7 +7,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
-import br.com.memdeck.user.domain.User;
+import br.com.flipkeep.user.domain.User;
 
 public class InMemoryUserGateway implements UserGateway {
 

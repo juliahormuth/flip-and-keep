@@ -1,4 +1,4 @@
-package br.com.memdeck.review.application;
+package br.com.flipkeep.review.application;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -11,20 +11,20 @@ import java.util.UUID;
 
 import org.junit.jupiter.api.Test;
 
-import br.com.memdeck.deck.application.DeckAccessFinder;
-import br.com.memdeck.deck.application.InMemoryDeckGateway;
-import br.com.memdeck.deck.application.InMemoryDeckMemberGateway;
-import br.com.memdeck.deck.domain.Deck;
-import br.com.memdeck.deck.domain.DeckMember;
-import br.com.memdeck.deck.domain.DeckNotFoundException;
-import br.com.memdeck.deck.domain.DeckRole;
-import br.com.memdeck.deck.domain.NotDeckParticipantException;
-import br.com.memdeck.deck.domain.Visibility;
-import br.com.memdeck.flashcard.application.InMemoryFlashcardGateway;
-import br.com.memdeck.flashcard.domain.Flashcard;
-import br.com.memdeck.flashcard.domain.FlashcardNotFoundException;
-import br.com.memdeck.review.domain.ReviewGrade;
-import br.com.memdeck.review.domain.ReviewSchedule;
+import br.com.flipkeep.deck.application.DeckAccessFinder;
+import br.com.flipkeep.deck.application.InMemoryDeckGateway;
+import br.com.flipkeep.deck.application.InMemoryDeckMemberGateway;
+import br.com.flipkeep.deck.domain.Deck;
+import br.com.flipkeep.deck.domain.DeckMember;
+import br.com.flipkeep.deck.domain.DeckNotFoundException;
+import br.com.flipkeep.deck.domain.DeckRole;
+import br.com.flipkeep.deck.domain.NotDeckParticipantException;
+import br.com.flipkeep.deck.domain.Visibility;
+import br.com.flipkeep.flashcard.application.InMemoryFlashcardGateway;
+import br.com.flipkeep.flashcard.domain.Flashcard;
+import br.com.flipkeep.flashcard.domain.FlashcardNotFoundException;
+import br.com.flipkeep.review.domain.ReviewGrade;
+import br.com.flipkeep.review.domain.ReviewSchedule;
 
 class RecordReviewUseCaseTest {
 

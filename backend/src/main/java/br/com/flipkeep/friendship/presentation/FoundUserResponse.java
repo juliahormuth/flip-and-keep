@@ -1,10 +1,10 @@
-package br.com.memdeck.friendship.presentation;
+package br.com.flipkeep.friendship.presentation;
 
 import java.util.UUID;
 
-import br.com.memdeck.friendship.application.FoundUser;
-import br.com.memdeck.friendship.application.UserRelation;
-import br.com.memdeck.user.domain.Avatar;
+import br.com.flipkeep.friendship.application.FoundUser;
+import br.com.flipkeep.friendship.application.UserRelation;
+import br.com.flipkeep.user.domain.Avatar;
 
 public record FoundUserResponse(UUID userId, String name, String username, Avatar avatar, UserRelation relation) {
 

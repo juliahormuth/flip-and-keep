@@ -1,12 +1,12 @@
-package br.com.memdeck.user.infrastructure;
+package br.com.flipkeep.user.infrastructure;
 
 import java.time.Instant;
 import java.util.UUID;
 
 import org.springframework.stereotype.Component;
 
-import br.com.memdeck.user.application.FailureWindow;
-import br.com.memdeck.user.application.LoginAttemptGateway;
+import br.com.flipkeep.user.application.FailureWindow;
+import br.com.flipkeep.user.application.LoginAttemptGateway;
 
 @Component
 class LoginAttemptGatewayJpa implements LoginAttemptGateway {

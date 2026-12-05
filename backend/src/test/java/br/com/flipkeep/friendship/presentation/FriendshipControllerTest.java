@@ -1,4 +1,4 @@
-package br.com.memdeck.friendship.presentation;
+package br.com.flipkeep.friendship.presentation;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doThrow;
@@ -29,19 +29,19 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
-import br.com.memdeck.friendship.application.AnswerFriendRequestUseCase;
-import br.com.memdeck.friendship.application.FriendRequestView;
-import br.com.memdeck.friendship.application.FriendView;
-import br.com.memdeck.friendship.application.ListFriendActivityUseCase;
-import br.com.memdeck.friendship.application.ListFriendRequestsUseCase;
-import br.com.memdeck.friendship.application.ListFriendsUseCase;
-import br.com.memdeck.friendship.application.RemoveFriendUseCase;
-import br.com.memdeck.friendship.application.SendFriendRequestUseCase;
-import br.com.memdeck.friendship.domain.FriendshipNotFoundException;
-import br.com.memdeck.friendship.domain.InvalidFriendRequestException;
-import br.com.memdeck.security.AuthenticatedUser;
-import br.com.memdeck.security.SecurityConfig;
-import br.com.memdeck.user.domain.Avatar;
+import br.com.flipkeep.friendship.application.AnswerFriendRequestUseCase;
+import br.com.flipkeep.friendship.application.FriendRequestView;
+import br.com.flipkeep.friendship.application.FriendView;
+import br.com.flipkeep.friendship.application.ListFriendActivityUseCase;
+import br.com.flipkeep.friendship.application.ListFriendRequestsUseCase;
+import br.com.flipkeep.friendship.application.ListFriendsUseCase;
+import br.com.flipkeep.friendship.application.RemoveFriendUseCase;
+import br.com.flipkeep.friendship.application.SendFriendRequestUseCase;
+import br.com.flipkeep.friendship.domain.FriendshipNotFoundException;
+import br.com.flipkeep.friendship.domain.InvalidFriendRequestException;
+import br.com.flipkeep.security.AuthenticatedUser;
+import br.com.flipkeep.security.SecurityConfig;
+import br.com.flipkeep.user.domain.Avatar;
 
 @WebMvcTest(FriendshipController.class)
 @Import(SecurityConfig.class)

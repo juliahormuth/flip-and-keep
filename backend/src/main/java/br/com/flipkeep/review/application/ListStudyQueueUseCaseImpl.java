@@ -1,4 +1,4 @@
-package br.com.memdeck.review.application;
+package br.com.flipkeep.review.application;
 
 import java.time.Clock;
 import java.time.LocalDate;
@@ -13,10 +13,10 @@ import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import br.com.memdeck.deck.application.DeckAccessFinder;
-import br.com.memdeck.flashcard.application.FlashcardGateway;
-import br.com.memdeck.flashcard.domain.Flashcard;
-import br.com.memdeck.review.domain.ReviewSchedule;
+import br.com.flipkeep.deck.application.DeckAccessFinder;
+import br.com.flipkeep.flashcard.application.FlashcardGateway;
+import br.com.flipkeep.flashcard.domain.Flashcard;
+import br.com.flipkeep.review.domain.ReviewSchedule;
 
 @Service
 @Transactional(readOnly = true)

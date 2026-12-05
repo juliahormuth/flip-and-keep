@@ -1,11 +1,11 @@
-package br.com.memdeck;
+package br.com.flipkeep;
 
 import org.springframework.boot.SpringApplication;
 
-public class TestMemdeckBackendApplication {
+public class TestFlipKeepBackendApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.from(MemdeckBackendApplication::main).with(TestcontainersConfiguration.class).run(args);
+		SpringApplication.from(FlipKeepBackendApplication::main).with(TestcontainersConfiguration.class).run(args);
 	}
 
 }

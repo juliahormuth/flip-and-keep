@@ -1,12 +1,12 @@
-package br.com.memdeck.user.application;
+package br.com.flipkeep.user.application;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import br.com.memdeck.user.domain.EmailAlreadyRegisteredException;
-import br.com.memdeck.user.domain.PasswordPolicy;
-import br.com.memdeck.user.domain.User;
-import br.com.memdeck.user.domain.UsernameAlreadyTakenException;
+import br.com.flipkeep.user.domain.EmailAlreadyRegisteredException;
+import br.com.flipkeep.user.domain.PasswordPolicy;
+import br.com.flipkeep.user.domain.User;
+import br.com.flipkeep.user.domain.UsernameAlreadyTakenException;
 
 @Service
 @Transactional

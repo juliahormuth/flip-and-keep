@@ -1,4 +1,4 @@
-package br.com.memdeck.invitation.domain;
+package br.com.flipkeep.invitation.domain;
 
 public class InvalidInvitationException extends RuntimeException {
 

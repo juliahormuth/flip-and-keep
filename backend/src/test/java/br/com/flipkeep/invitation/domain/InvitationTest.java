@@ -1,4 +1,4 @@
-package br.com.memdeck.invitation.domain;
+package br.com.flipkeep.invitation.domain;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -7,7 +7,7 @@ import java.util.UUID;
 
 import org.junit.jupiter.api.Test;
 
-import br.com.memdeck.deck.domain.DeckRole;
+import br.com.flipkeep.deck.domain.DeckRole;
 
 class InvitationTest {
 

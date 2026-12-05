@@ -1,6 +1,6 @@
-package br.com.memdeck.deck.infrastructure;
+package br.com.flipkeep.deck.infrastructure;
 
-import br.com.memdeck.deck.domain.Deck;
+import br.com.flipkeep.deck.domain.Deck;
 
 final class DeckMapper {
 

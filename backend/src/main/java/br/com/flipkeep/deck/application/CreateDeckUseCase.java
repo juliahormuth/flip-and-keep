@@ -1,6 +1,6 @@
-package br.com.memdeck.deck.application;
+package br.com.flipkeep.deck.application;
 
-import br.com.memdeck.deck.domain.Deck;
+import br.com.flipkeep.deck.domain.Deck;
 
 public interface CreateDeckUseCase {
 

@@ -1,9 +1,9 @@
-package br.com.memdeck.deck.application;
+package br.com.flipkeep.deck.application;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import br.com.memdeck.deck.domain.Deck;
+import br.com.flipkeep.deck.domain.Deck;
 
 @Service
 @Transactional

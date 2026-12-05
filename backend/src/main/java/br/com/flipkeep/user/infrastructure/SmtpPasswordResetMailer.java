@@ -1,4 +1,4 @@
-package br.com.memdeck.user.infrastructure;
+package br.com.flipkeep.user.infrastructure;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -18,8 +18,8 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 
-import br.com.memdeck.user.application.PasswordResetMailer;
-import br.com.memdeck.user.domain.PasswordReset;
+import br.com.flipkeep.user.application.PasswordResetMailer;
+import br.com.flipkeep.user.domain.PasswordReset;
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
 
@@ -37,7 +37,7 @@ class SmtpPasswordResetMailer implements PasswordResetMailer {
 	private final Resource logo = new ClassPathResource("mail/logo.png");
 
 	SmtpPasswordResetMailer(JavaMailSender sender, @Qualifier("applicationTaskExecutor") TaskExecutor executor,
-			@Value("${spring.mail.username:}") String username, @Value("${memdeck.mail.from:}") String from) {
+			@Value("${spring.mail.username:}") String username, @Value("${flipkeep.mail.from:}") String from) {
 		this.sender = sender;
 		this.executor = executor;
 		this.username = username;
@@ -69,12 +69,12 @@ class SmtpPasswordResetMailer implements PasswordResetMailer {
 		String minutes = String.valueOf(PasswordReset.CODE_LIFETIME.toMinutes());
 		try {
 			MimeMessageHelper helper = new MimeMessageHelper(message, true, StandardCharsets.UTF_8.name());
-			helper.setFrom(from, "Memdeck");
+			helper.setFrom(from, "Flip&Keep");
 			helper.setTo(email);
-			helper.setSubject("Seu código do Memdeck");
+			helper.setSubject("Seu código do Flip&Keep");
 			helper.setText(plainText(code, minutes),
 					htmlTemplate.replace("{{code}}", code).replace("{{minutes}}", minutes));
-			helper.addInline("memdeck-logo", logo);
+			helper.addInline("flipkeep-logo", logo);
 		}
 		catch (MessagingException | IOException exception) {
 			throw new IllegalStateException("Could not compose the password reset e-mail", exception);
@@ -86,7 +86,7 @@ class SmtpPasswordResetMailer implements PasswordResetMailer {
 		return """
 				Olá!
 
-				Seu código para criar uma nova senha no Memdeck é: %s
+				Seu código para criar uma nova senha no Flip&Keep é: %s
 
 				Ele vale por %s minutos. Se você não pediu esse código, ignore este e-mail: sua senha continua a mesma.
 				""".formatted(code, minutes);

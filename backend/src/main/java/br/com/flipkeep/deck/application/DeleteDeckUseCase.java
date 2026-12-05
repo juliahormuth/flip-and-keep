@@ -1,4 +1,4 @@
-package br.com.memdeck.deck.application;
+package br.com.flipkeep.deck.application;
 
 import java.util.UUID;
 

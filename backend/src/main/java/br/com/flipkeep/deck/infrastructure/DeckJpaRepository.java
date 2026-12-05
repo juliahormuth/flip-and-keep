@@ -1,4 +1,4 @@
-package br.com.memdeck.deck.infrastructure;
+package br.com.flipkeep.deck.infrastructure;
 
 import java.util.List;
 import java.util.UUID;
@@ -8,7 +8,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
-import br.com.memdeck.deck.domain.Visibility;
+import br.com.flipkeep.deck.domain.Visibility;
 
 interface DeckJpaRepository extends JpaRepository<DeckJpaModel, UUID> {
 

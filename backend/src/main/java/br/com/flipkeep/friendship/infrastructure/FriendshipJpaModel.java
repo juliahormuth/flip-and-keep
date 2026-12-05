@@ -1,9 +1,9 @@
-package br.com.memdeck.friendship.infrastructure;
+package br.com.flipkeep.friendship.infrastructure;
 
 import java.time.Instant;
 import java.util.UUID;
 
-import br.com.memdeck.friendship.domain.FriendshipStatus;
+import br.com.flipkeep.friendship.domain.FriendshipStatus;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;

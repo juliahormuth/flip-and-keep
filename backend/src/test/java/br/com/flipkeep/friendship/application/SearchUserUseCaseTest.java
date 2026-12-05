@@ -1,4 +1,4 @@
-package br.com.memdeck.friendship.application;
+package br.com.flipkeep.friendship.application;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -11,10 +11,10 @@ import java.util.UUID;
 
 import org.junit.jupiter.api.Test;
 
-import br.com.memdeck.friendship.domain.Friendship;
-import br.com.memdeck.friendship.domain.TooManySearchesException;
-import br.com.memdeck.user.application.InMemoryUserGateway;
-import br.com.memdeck.user.domain.User;
+import br.com.flipkeep.friendship.domain.Friendship;
+import br.com.flipkeep.friendship.domain.TooManySearchesException;
+import br.com.flipkeep.user.application.InMemoryUserGateway;
+import br.com.flipkeep.user.domain.User;
 
 class SearchUserUseCaseTest {
 

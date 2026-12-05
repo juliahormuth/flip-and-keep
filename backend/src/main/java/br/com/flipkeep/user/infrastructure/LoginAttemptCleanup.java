@@ -1,4 +1,4 @@
-package br.com.memdeck.user.infrastructure;
+package br.com.flipkeep.user.infrastructure;
 
 import java.time.Clock;
 
@@ -6,7 +6,7 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
-import br.com.memdeck.user.application.LoginAttemptPolicy;
+import br.com.flipkeep.user.application.LoginAttemptPolicy;
 
 @Component
 class LoginAttemptCleanup {

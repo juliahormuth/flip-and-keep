@@ -1,4 +1,4 @@
-package br.com.memdeck.flashcard.presentation;
+package br.com.flipkeep.flashcard.presentation;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
@@ -30,19 +30,19 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
-import br.com.memdeck.deck.domain.DeckNotFoundException;
-import br.com.memdeck.flashcard.application.CreateFlashcardCommand;
-import br.com.memdeck.flashcard.application.CreateFlashcardUseCase;
-import br.com.memdeck.flashcard.application.DeleteFlashcardUseCase;
-import br.com.memdeck.flashcard.application.ListDeckFlashcardsUseCase;
-import br.com.memdeck.flashcard.application.UpdateFlashcardCommand;
-import br.com.memdeck.flashcard.application.UpdateFlashcardUseCase;
-import br.com.memdeck.flashcard.domain.Flashcard;
-import br.com.memdeck.flashcard.domain.FlashcardNotFoundException;
-import br.com.memdeck.flashcard.domain.InvalidFlashcardException;
-import br.com.memdeck.deck.domain.NotDeckOwnerException;
-import br.com.memdeck.security.AuthenticatedUser;
-import br.com.memdeck.security.SecurityConfig;
+import br.com.flipkeep.deck.domain.DeckNotFoundException;
+import br.com.flipkeep.flashcard.application.CreateFlashcardCommand;
+import br.com.flipkeep.flashcard.application.CreateFlashcardUseCase;
+import br.com.flipkeep.flashcard.application.DeleteFlashcardUseCase;
+import br.com.flipkeep.flashcard.application.ListDeckFlashcardsUseCase;
+import br.com.flipkeep.flashcard.application.UpdateFlashcardCommand;
+import br.com.flipkeep.flashcard.application.UpdateFlashcardUseCase;
+import br.com.flipkeep.flashcard.domain.Flashcard;
+import br.com.flipkeep.flashcard.domain.FlashcardNotFoundException;
+import br.com.flipkeep.flashcard.domain.InvalidFlashcardException;
+import br.com.flipkeep.deck.domain.NotDeckOwnerException;
+import br.com.flipkeep.security.AuthenticatedUser;
+import br.com.flipkeep.security.SecurityConfig;
 
 @WebMvcTest(FlashcardController.class)
 @Import(SecurityConfig.class)

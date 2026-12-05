@@ -1,14 +1,14 @@
-package br.com.memdeck.deck.application;
+package br.com.flipkeep.deck.application;
 
 import java.util.UUID;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import br.com.memdeck.deck.domain.DeckMember;
-import br.com.memdeck.deck.domain.DeckMemberNotFoundException;
-import br.com.memdeck.deck.domain.DeckRole;
-import br.com.memdeck.deck.domain.OwnerCannotLeaveException;
+import br.com.flipkeep.deck.domain.DeckMember;
+import br.com.flipkeep.deck.domain.DeckMemberNotFoundException;
+import br.com.flipkeep.deck.domain.DeckRole;
+import br.com.flipkeep.deck.domain.OwnerCannotLeaveException;
 
 @Service
 @Transactional

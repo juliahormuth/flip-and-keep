@@ -1,4 +1,4 @@
-package br.com.memdeck.user.presentation;
+package br.com.flipkeep.user.presentation;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -7,8 +7,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-import br.com.memdeck.user.application.ConfirmPasswordResetUseCase;
-import br.com.memdeck.user.application.RequestPasswordResetUseCase;
+import br.com.flipkeep.user.application.ConfirmPasswordResetUseCase;
+import br.com.flipkeep.user.application.RequestPasswordResetUseCase;
 import jakarta.validation.Valid;
 
 @RestController

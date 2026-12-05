@@ -1,4 +1,4 @@
-package br.com.memdeck.friendship.application;
+package br.com.flipkeep.friendship.application;
 
 import java.util.UUID;
 

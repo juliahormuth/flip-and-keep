@@ -1,4 +1,4 @@
-package br.com.memdeck.invitation.presentation;
+package br.com.flipkeep.invitation.presentation;
 
 import java.util.List;
 import java.util.UUID;
@@ -15,12 +15,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-import br.com.memdeck.invitation.application.AnswerInvitationUseCase;
-import br.com.memdeck.invitation.application.CancelInvitationUseCase;
-import br.com.memdeck.invitation.application.InviteToDeckUseCase;
-import br.com.memdeck.invitation.application.ListDeckInvitationsUseCase;
-import br.com.memdeck.invitation.application.ListMyInvitationsUseCase;
-import br.com.memdeck.security.AuthenticatedUser;
+import br.com.flipkeep.invitation.application.AnswerInvitationUseCase;
+import br.com.flipkeep.invitation.application.CancelInvitationUseCase;
+import br.com.flipkeep.invitation.application.InviteToDeckUseCase;
+import br.com.flipkeep.invitation.application.ListDeckInvitationsUseCase;
+import br.com.flipkeep.invitation.application.ListMyInvitationsUseCase;
+import br.com.flipkeep.security.AuthenticatedUser;
 import jakarta.validation.Valid;
 
 @RestController

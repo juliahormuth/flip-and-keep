@@ -1,12 +1,12 @@
-package br.com.memdeck.review.application;
+package br.com.flipkeep.review.application;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-import br.com.memdeck.flashcard.application.FlashcardGateway;
-import br.com.memdeck.review.domain.ReviewSchedule;
+import br.com.flipkeep.flashcard.application.FlashcardGateway;
+import br.com.flipkeep.review.domain.ReviewSchedule;
 
 class InMemoryReviewGateway implements ReviewGateway {
 

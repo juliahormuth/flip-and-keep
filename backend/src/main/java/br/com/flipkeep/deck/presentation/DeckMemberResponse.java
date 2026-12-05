@@ -1,10 +1,10 @@
-package br.com.memdeck.deck.presentation;
+package br.com.flipkeep.deck.presentation;
 
 import java.time.Instant;
 import java.util.UUID;
 
-import br.com.memdeck.deck.application.DeckMemberView;
-import br.com.memdeck.deck.domain.DeckRole;
+import br.com.flipkeep.deck.application.DeckMemberView;
+import br.com.flipkeep.deck.domain.DeckRole;
 
 public record DeckMemberResponse(UUID userId, String name, DeckRole role, Instant joinedAt) {
 

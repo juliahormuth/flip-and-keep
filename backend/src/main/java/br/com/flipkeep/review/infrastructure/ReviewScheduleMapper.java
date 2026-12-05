@@ -1,6 +1,6 @@
-package br.com.memdeck.review.infrastructure;
+package br.com.flipkeep.review.infrastructure;
 
-import br.com.memdeck.review.domain.ReviewSchedule;
+import br.com.flipkeep.review.domain.ReviewSchedule;
 
 final class ReviewScheduleMapper {
 

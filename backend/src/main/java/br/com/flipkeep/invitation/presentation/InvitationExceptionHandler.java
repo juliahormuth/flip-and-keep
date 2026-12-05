@@ -1,15 +1,15 @@
-package br.com.memdeck.invitation.presentation;
+package br.com.flipkeep.invitation.presentation;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-import br.com.memdeck.deck.domain.DeckNotFoundException;
-import br.com.memdeck.deck.domain.NotDeckOwnerException;
-import br.com.memdeck.invitation.domain.InvalidInvitationException;
-import br.com.memdeck.invitation.domain.InvitationNotFoundException;
-import br.com.memdeck.invitation.domain.InvitationNotPendingException;
+import br.com.flipkeep.deck.domain.DeckNotFoundException;
+import br.com.flipkeep.deck.domain.NotDeckOwnerException;
+import br.com.flipkeep.invitation.domain.InvalidInvitationException;
+import br.com.flipkeep.invitation.domain.InvitationNotFoundException;
+import br.com.flipkeep.invitation.domain.InvitationNotPendingException;
 
 @RestControllerAdvice(assignableTypes = InvitationController.class)
 class InvitationExceptionHandler {

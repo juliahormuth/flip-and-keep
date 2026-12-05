@@ -1,4 +1,4 @@
-package br.com.memdeck.flashcard.application;
+package br.com.flipkeep.flashcard.application;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -7,16 +7,16 @@ import java.util.UUID;
 
 import org.junit.jupiter.api.Test;
 
-import br.com.memdeck.deck.application.InMemoryDeckGateway;
-import br.com.memdeck.deck.application.DeckAccessFinder;
-import br.com.memdeck.deck.application.InMemoryDeckMemberGateway;
-import br.com.memdeck.deck.domain.Deck;
-import br.com.memdeck.deck.domain.DeckNotFoundException;
-import br.com.memdeck.deck.domain.NotDeckEditorException;
-import br.com.memdeck.deck.domain.Visibility;
-import br.com.memdeck.flashcard.domain.Flashcard;
-import br.com.memdeck.flashcard.domain.FlashcardNotFoundException;
-import br.com.memdeck.flashcard.domain.InvalidFlashcardException;
+import br.com.flipkeep.deck.application.InMemoryDeckGateway;
+import br.com.flipkeep.deck.application.DeckAccessFinder;
+import br.com.flipkeep.deck.application.InMemoryDeckMemberGateway;
+import br.com.flipkeep.deck.domain.Deck;
+import br.com.flipkeep.deck.domain.DeckNotFoundException;
+import br.com.flipkeep.deck.domain.NotDeckEditorException;
+import br.com.flipkeep.deck.domain.Visibility;
+import br.com.flipkeep.flashcard.domain.Flashcard;
+import br.com.flipkeep.flashcard.domain.FlashcardNotFoundException;
+import br.com.flipkeep.flashcard.domain.InvalidFlashcardException;
 
 class UpdateFlashcardUseCaseTest {
 

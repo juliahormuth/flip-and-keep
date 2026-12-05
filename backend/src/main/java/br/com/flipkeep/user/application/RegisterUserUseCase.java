@@ -1,6 +1,6 @@
-package br.com.memdeck.user.application;
+package br.com.flipkeep.user.application;
 
-import br.com.memdeck.user.domain.User;
+import br.com.flipkeep.user.domain.User;
 
 public interface RegisterUserUseCase {
 

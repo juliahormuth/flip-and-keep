@@ -1,4 +1,4 @@
-package br.com.memdeck.user.presentation;
+package br.com.flipkeep.user.presentation;
 
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -7,12 +7,12 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-import br.com.memdeck.user.domain.EmailAlreadyRegisteredException;
-import br.com.memdeck.user.domain.InvalidCredentialsException;
-import br.com.memdeck.user.domain.InvalidPasswordResetCodeException;
-import br.com.memdeck.user.domain.InvalidUserException;
-import br.com.memdeck.user.domain.TooManyLoginAttemptsException;
-import br.com.memdeck.user.domain.UsernameAlreadyTakenException;
+import br.com.flipkeep.user.domain.EmailAlreadyRegisteredException;
+import br.com.flipkeep.user.domain.InvalidCredentialsException;
+import br.com.flipkeep.user.domain.InvalidPasswordResetCodeException;
+import br.com.flipkeep.user.domain.InvalidUserException;
+import br.com.flipkeep.user.domain.TooManyLoginAttemptsException;
+import br.com.flipkeep.user.domain.UsernameAlreadyTakenException;
 
 @RestControllerAdvice(assignableTypes = { AuthController.class, PasswordResetController.class })
 class AuthExceptionHandler {

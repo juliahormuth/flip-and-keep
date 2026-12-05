@@ -1,14 +1,14 @@
-package br.com.memdeck.user.application;
+package br.com.flipkeep.user.application;
 
 import java.time.Clock;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import br.com.memdeck.user.domain.InvalidPasswordResetCodeException;
-import br.com.memdeck.user.domain.PasswordPolicy;
-import br.com.memdeck.user.domain.PasswordReset;
-import br.com.memdeck.user.domain.User;
+import br.com.flipkeep.user.domain.InvalidPasswordResetCodeException;
+import br.com.flipkeep.user.domain.PasswordPolicy;
+import br.com.flipkeep.user.domain.PasswordReset;
+import br.com.flipkeep.user.domain.User;
 
 @Service
 @Transactional(noRollbackFor = InvalidPasswordResetCodeException.class)

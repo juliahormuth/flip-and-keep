@@ -1,4 +1,4 @@
-package br.com.memdeck.review.infrastructure;
+package br.com.flipkeep.review.infrastructure;
 
 import java.util.List;
 import java.util.Optional;
@@ -6,8 +6,8 @@ import java.util.UUID;
 
 import org.springframework.stereotype.Component;
 
-import br.com.memdeck.review.application.ReviewGateway;
-import br.com.memdeck.review.domain.ReviewSchedule;
+import br.com.flipkeep.review.application.ReviewGateway;
+import br.com.flipkeep.review.domain.ReviewSchedule;
 
 @Component
 class ReviewGatewayJpa implements ReviewGateway {

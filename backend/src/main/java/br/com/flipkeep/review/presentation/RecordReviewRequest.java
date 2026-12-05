@@ -1,9 +1,9 @@
-package br.com.memdeck.review.presentation;
+package br.com.flipkeep.review.presentation;
 
 import java.util.UUID;
 
-import br.com.memdeck.review.application.RecordReviewCommand;
-import br.com.memdeck.review.domain.ReviewGrade;
+import br.com.flipkeep.review.application.RecordReviewCommand;
+import br.com.flipkeep.review.domain.ReviewGrade;
 import jakarta.validation.constraints.NotNull;
 
 public record RecordReviewRequest(@NotNull ReviewGrade grade) {

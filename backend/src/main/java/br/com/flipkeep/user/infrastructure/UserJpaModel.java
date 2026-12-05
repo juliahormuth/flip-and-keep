@@ -1,9 +1,9 @@
-package br.com.memdeck.user.infrastructure;
+package br.com.flipkeep.user.infrastructure;
 
 import java.time.Instant;
 import java.util.UUID;
 
-import br.com.memdeck.user.domain.Avatar;
+import br.com.flipkeep.user.domain.Avatar;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;

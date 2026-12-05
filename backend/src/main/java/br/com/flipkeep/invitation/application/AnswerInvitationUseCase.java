@@ -1,8 +1,8 @@
-package br.com.memdeck.invitation.application;
+package br.com.flipkeep.invitation.application;
 
 import java.util.UUID;
 
-import br.com.memdeck.deck.application.DeckView;
+import br.com.flipkeep.deck.application.DeckView;
 
 public interface AnswerInvitationUseCase {
 

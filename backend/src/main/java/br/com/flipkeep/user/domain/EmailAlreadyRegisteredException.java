@@ -1,4 +1,4 @@
-package br.com.memdeck.user.domain;
+package br.com.flipkeep.user.domain;
 
 public class EmailAlreadyRegisteredException extends RuntimeException {
 

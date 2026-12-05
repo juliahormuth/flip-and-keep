@@ -1,4 +1,4 @@
-package br.com.memdeck.user.application;
+package br.com.flipkeep.user.application;
 
 public interface RequestPasswordResetUseCase {
 

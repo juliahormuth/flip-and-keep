@@ -1,6 +1,6 @@
-package br.com.memdeck.security;
+package br.com.flipkeep.security;
 
-import static br.com.memdeck.AuthTestSupport.csrfCookie;
+import static br.com.flipkeep.AuthTestSupport.csrfCookie;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -19,7 +19,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.test.web.servlet.MockMvc;
 
-import br.com.memdeck.TestcontainersConfiguration;
+import br.com.flipkeep.TestcontainersConfiguration;
 import jakarta.servlet.http.Cookie;
 
 @SpringBootTest
@@ -35,7 +35,7 @@ class AuthIntegrationTest {
 
 	private String json(String email, String password) {
 		return "{\"name\":\"Auth User\",\"username\":\"%s\",\"email\":\"%s\",\"password\":\"%s\"}"
-				.formatted(br.com.memdeck.AuthTestSupport.usernameOf(email), email, password);
+				.formatted(br.com.flipkeep.AuthTestSupport.usernameOf(email), email, password);
 	}
 
 	private MockHttpServletResponse postJson(String path, String body, Cookie csrf, Cookie... extra) throws Exception {

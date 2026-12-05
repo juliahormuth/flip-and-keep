@@ -1,4 +1,4 @@
-package br.com.memdeck.user.domain;
+package br.com.flipkeep.user.domain;
 
 import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;

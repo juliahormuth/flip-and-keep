@@ -1,4 +1,4 @@
-package br.com.memdeck.profile.application;
+package br.com.flipkeep.profile.application;
 
 import java.util.UUID;
 

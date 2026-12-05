@@ -1,4 +1,4 @@
-package br.com.memdeck.friendship.application;
+package br.com.flipkeep.friendship.application;
 
 import java.time.Clock;
 import java.time.LocalDate;
@@ -13,10 +13,10 @@ import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import br.com.memdeck.review.application.DailyReviewCount;
-import br.com.memdeck.review.application.ReviewLogGateway;
-import br.com.memdeck.user.application.UserGateway;
-import br.com.memdeck.user.domain.User;
+import br.com.flipkeep.review.application.DailyReviewCount;
+import br.com.flipkeep.review.application.ReviewLogGateway;
+import br.com.flipkeep.user.application.UserGateway;
+import br.com.flipkeep.user.domain.User;
 
 @Service
 @Transactional(readOnly = true)

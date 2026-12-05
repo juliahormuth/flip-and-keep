@@ -1,4 +1,4 @@
-package br.com.memdeck.user.application;
+package br.com.flipkeep.user.application;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -7,9 +7,9 @@ import java.time.Duration;
 
 import org.junit.jupiter.api.Test;
 
-import br.com.memdeck.user.domain.InvalidCredentialsException;
-import br.com.memdeck.user.domain.PasswordPolicy;
-import br.com.memdeck.user.domain.User;
+import br.com.flipkeep.user.domain.InvalidCredentialsException;
+import br.com.flipkeep.user.domain.PasswordPolicy;
+import br.com.flipkeep.user.domain.User;
 
 class AuthenticateUserUseCaseTest {
 

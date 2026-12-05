@@ -1,12 +1,12 @@
-package br.com.memdeck.friendship.application;
+package br.com.flipkeep.friendship.application;
 
 import java.util.UUID;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import br.com.memdeck.friendship.domain.Friendship;
-import br.com.memdeck.friendship.domain.FriendshipNotFoundException;
+import br.com.flipkeep.friendship.domain.Friendship;
+import br.com.flipkeep.friendship.domain.FriendshipNotFoundException;
 
 @Service
 @Transactional

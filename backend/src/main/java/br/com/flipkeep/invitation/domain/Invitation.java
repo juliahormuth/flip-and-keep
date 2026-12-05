@@ -1,9 +1,9 @@
-package br.com.memdeck.invitation.domain;
+package br.com.flipkeep.invitation.domain;
 
 import java.time.Instant;
 import java.util.UUID;
 
-import br.com.memdeck.deck.domain.DeckRole;
+import br.com.flipkeep.deck.domain.DeckRole;
 
 public class Invitation {
 

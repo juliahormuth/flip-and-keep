@@ -1,4 +1,4 @@
-package br.com.memdeck.friendship.presentation;
+package br.com.flipkeep.friendship.presentation;
 
 import java.util.List;
 import java.util.UUID;
@@ -15,13 +15,13 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-import br.com.memdeck.friendship.application.AnswerFriendRequestUseCase;
-import br.com.memdeck.friendship.application.ListFriendActivityUseCase;
-import br.com.memdeck.friendship.application.ListFriendRequestsUseCase;
-import br.com.memdeck.friendship.application.ListFriendsUseCase;
-import br.com.memdeck.friendship.application.RemoveFriendUseCase;
-import br.com.memdeck.friendship.application.SendFriendRequestUseCase;
-import br.com.memdeck.security.AuthenticatedUser;
+import br.com.flipkeep.friendship.application.AnswerFriendRequestUseCase;
+import br.com.flipkeep.friendship.application.ListFriendActivityUseCase;
+import br.com.flipkeep.friendship.application.ListFriendRequestsUseCase;
+import br.com.flipkeep.friendship.application.ListFriendsUseCase;
+import br.com.flipkeep.friendship.application.RemoveFriendUseCase;
+import br.com.flipkeep.friendship.application.SendFriendRequestUseCase;
+import br.com.flipkeep.security.AuthenticatedUser;
 import jakarta.validation.Valid;
 
 @RestController

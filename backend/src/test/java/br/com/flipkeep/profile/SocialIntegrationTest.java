@@ -1,9 +1,9 @@
-package br.com.memdeck.profile;
+package br.com.flipkeep.profile;
 
-import static br.com.memdeck.AuthTestSupport.csrfCookie;
-import static br.com.memdeck.AuthTestSupport.registerAndLogin;
-import static br.com.memdeck.AuthTestSupport.uniqueEmail;
-import static br.com.memdeck.AuthTestSupport.withCsrf;
+import static br.com.flipkeep.AuthTestSupport.csrfCookie;
+import static br.com.flipkeep.AuthTestSupport.registerAndLogin;
+import static br.com.flipkeep.AuthTestSupport.uniqueEmail;
+import static br.com.flipkeep.AuthTestSupport.withCsrf;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -27,8 +27,8 @@ import org.springframework.test.web.servlet.ResultActions;
 
 import com.jayway.jsonpath.JsonPath;
 
-import br.com.memdeck.AuthTestSupport.Session;
-import br.com.memdeck.TestcontainersConfiguration;
+import br.com.flipkeep.AuthTestSupport.Session;
+import br.com.flipkeep.TestcontainersConfiguration;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -78,7 +78,7 @@ class SocialIntegrationTest {
 	private ResultActions sendRequest(Session session, String email) throws Exception {
 		return mockMvc.perform(withCsrf(post("/api/users/me/friend-requests").cookie(session.session())
 				.contentType(MediaType.APPLICATION_JSON).content("{\"username\":\"%s\"}"
-				.formatted(email.contains("@") ? br.com.memdeck.AuthTestSupport.usernameOf(email) : email)), session.csrf()));
+				.formatted(email.contains("@") ? br.com.flipkeep.AuthTestSupport.usernameOf(email) : email)), session.csrf()));
 	}
 
 	private String firstRequestId(Session session) throws Exception {

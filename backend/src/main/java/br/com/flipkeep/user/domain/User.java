@@ -1,4 +1,4 @@
-package br.com.memdeck.user.domain;
+package br.com.flipkeep.user.domain;
 
 import java.time.Instant;
 import java.util.Locale;

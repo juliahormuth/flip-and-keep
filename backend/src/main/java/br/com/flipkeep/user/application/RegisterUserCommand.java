@@ -1,4 +1,4 @@
-package br.com.memdeck.user.application;
+package br.com.flipkeep.user.application;
 
 public record RegisterUserCommand(String name, String username, String email, String password) {
 

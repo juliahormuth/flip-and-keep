@@ -1,4 +1,4 @@
-package br.com.memdeck.review.application;
+package br.com.flipkeep.review.application;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -11,12 +11,12 @@ import java.util.UUID;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import br.com.memdeck.deck.application.DeckAccess;
-import br.com.memdeck.deck.application.DeckAccessFinder;
-import br.com.memdeck.deck.application.DeckMemberGateway;
-import br.com.memdeck.deck.domain.DeckMember;
-import br.com.memdeck.user.application.UserGateway;
-import br.com.memdeck.user.domain.User;
+import br.com.flipkeep.deck.application.DeckAccess;
+import br.com.flipkeep.deck.application.DeckAccessFinder;
+import br.com.flipkeep.deck.application.DeckMemberGateway;
+import br.com.flipkeep.deck.domain.DeckMember;
+import br.com.flipkeep.user.application.UserGateway;
+import br.com.flipkeep.user.domain.User;
 
 @Service
 @Transactional(readOnly = true)

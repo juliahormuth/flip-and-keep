@@ -1,4 +1,4 @@
-package br.com.memdeck.user.infrastructure;
+package br.com.flipkeep.user.infrastructure;
 
 import java.nio.charset.StandardCharsets;
 import java.security.GeneralSecurityException;

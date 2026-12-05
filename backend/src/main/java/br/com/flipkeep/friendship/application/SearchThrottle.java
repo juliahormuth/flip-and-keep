@@ -1,4 +1,4 @@
-package br.com.memdeck.friendship.application;
+package br.com.flipkeep.friendship.application;
 
 import java.time.Clock;
 import java.time.Duration;
@@ -11,7 +11,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import org.springframework.stereotype.Component;
 
-import br.com.memdeck.friendship.domain.TooManySearchesException;
+import br.com.flipkeep.friendship.domain.TooManySearchesException;
 
 // kept in memory because the application runs as a single instance; it resets on restart
 @Component

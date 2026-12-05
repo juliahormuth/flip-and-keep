@@ -1,4 +1,4 @@
-package br.com.memdeck.friendship.domain;
+package br.com.flipkeep.friendship.domain;
 
 import java.time.Instant;
 import java.util.UUID;

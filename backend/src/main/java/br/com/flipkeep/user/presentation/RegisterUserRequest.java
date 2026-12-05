@@ -1,6 +1,6 @@
-package br.com.memdeck.user.presentation;
+package br.com.flipkeep.user.presentation;
 
-import br.com.memdeck.user.application.RegisterUserCommand;
+import br.com.flipkeep.user.application.RegisterUserCommand;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;

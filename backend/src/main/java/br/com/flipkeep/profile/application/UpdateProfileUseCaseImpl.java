@@ -1,11 +1,11 @@
-package br.com.memdeck.profile.application;
+package br.com.flipkeep.profile.application;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import br.com.memdeck.user.application.UserGateway;
-import br.com.memdeck.user.domain.User;
-import br.com.memdeck.user.domain.UserNotFoundException;
+import br.com.flipkeep.user.application.UserGateway;
+import br.com.flipkeep.user.domain.User;
+import br.com.flipkeep.user.domain.UserNotFoundException;
 
 @Service
 @Transactional

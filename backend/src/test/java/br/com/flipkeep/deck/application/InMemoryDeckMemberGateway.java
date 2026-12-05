@@ -1,11 +1,11 @@
-package br.com.memdeck.deck.application;
+package br.com.flipkeep.deck.application;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-import br.com.memdeck.deck.domain.DeckMember;
+import br.com.flipkeep.deck.domain.DeckMember;
 
 public class InMemoryDeckMemberGateway implements DeckMemberGateway {
 

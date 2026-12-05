@@ -1,8 +1,8 @@
-package br.com.memdeck.flashcard.presentation;
+package br.com.flipkeep.flashcard.presentation;
 
 import java.util.UUID;
 
-import br.com.memdeck.flashcard.application.UpdateFlashcardCommand;
+import br.com.flipkeep.flashcard.application.UpdateFlashcardCommand;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 

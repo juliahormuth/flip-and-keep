@@ -1,4 +1,4 @@
-package br.com.memdeck.review.infrastructure;
+package br.com.flipkeep.review.infrastructure;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;

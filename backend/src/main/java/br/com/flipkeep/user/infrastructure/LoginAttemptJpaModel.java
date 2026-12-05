@@ -1,4 +1,4 @@
-package br.com.memdeck.user.infrastructure;
+package br.com.flipkeep.user.infrastructure;
 
 import java.time.Instant;
 import java.util.UUID;

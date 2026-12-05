@@ -1,9 +1,9 @@
-package br.com.memdeck.flashcard.application;
+package br.com.flipkeep.flashcard.application;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import br.com.memdeck.flashcard.domain.Flashcard;
+import br.com.flipkeep.flashcard.domain.Flashcard;
 
 @Service
 @Transactional

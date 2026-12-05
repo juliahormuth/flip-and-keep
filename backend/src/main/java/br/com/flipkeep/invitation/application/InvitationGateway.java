@@ -1,10 +1,10 @@
-package br.com.memdeck.invitation.application;
+package br.com.flipkeep.invitation.application;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-import br.com.memdeck.invitation.domain.Invitation;
+import br.com.flipkeep.invitation.domain.Invitation;
 
 public interface InvitationGateway {
 

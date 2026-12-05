@@ -1,9 +1,9 @@
-package br.com.memdeck.profile.presentation;
+package br.com.flipkeep.profile.presentation;
 
 import java.util.UUID;
 
-import br.com.memdeck.profile.application.ProfileView;
-import br.com.memdeck.user.domain.Avatar;
+import br.com.flipkeep.profile.application.ProfileView;
+import br.com.flipkeep.user.domain.Avatar;
 
 public record ProfileResponse(UUID id, String name, String username, String email, Avatar avatar, int reviewedDays, int streakDays,
 		int friends) {

@@ -1,4 +1,4 @@
-package br.com.memdeck.flashcard.application;
+package br.com.flipkeep.flashcard.application;
 
 import java.util.UUID;
 

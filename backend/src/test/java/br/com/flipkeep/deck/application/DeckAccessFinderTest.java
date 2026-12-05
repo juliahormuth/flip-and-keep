@@ -1,4 +1,4 @@
-package br.com.memdeck.deck.application;
+package br.com.flipkeep.deck.application;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -7,13 +7,13 @@ import java.util.UUID;
 
 import org.junit.jupiter.api.Test;
 
-import br.com.memdeck.deck.domain.Deck;
-import br.com.memdeck.deck.domain.DeckMember;
-import br.com.memdeck.deck.domain.DeckNotFoundException;
-import br.com.memdeck.deck.domain.DeckRole;
-import br.com.memdeck.deck.domain.NotDeckEditorException;
-import br.com.memdeck.deck.domain.NotDeckOwnerException;
-import br.com.memdeck.deck.domain.Visibility;
+import br.com.flipkeep.deck.domain.Deck;
+import br.com.flipkeep.deck.domain.DeckMember;
+import br.com.flipkeep.deck.domain.DeckNotFoundException;
+import br.com.flipkeep.deck.domain.DeckRole;
+import br.com.flipkeep.deck.domain.NotDeckEditorException;
+import br.com.flipkeep.deck.domain.NotDeckOwnerException;
+import br.com.flipkeep.deck.domain.Visibility;
 
 class DeckAccessFinderTest {
 

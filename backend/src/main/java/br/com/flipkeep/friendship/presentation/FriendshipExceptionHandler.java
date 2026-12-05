@@ -1,4 +1,4 @@
-package br.com.memdeck.friendship.presentation;
+package br.com.flipkeep.friendship.presentation;
 
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -7,9 +7,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-import br.com.memdeck.friendship.domain.FriendshipNotFoundException;
-import br.com.memdeck.friendship.domain.InvalidFriendRequestException;
-import br.com.memdeck.friendship.domain.TooManySearchesException;
+import br.com.flipkeep.friendship.domain.FriendshipNotFoundException;
+import br.com.flipkeep.friendship.domain.InvalidFriendRequestException;
+import br.com.flipkeep.friendship.domain.TooManySearchesException;
 
 @RestControllerAdvice(assignableTypes = { FriendshipController.class, UserSearchController.class })
 class FriendshipExceptionHandler {

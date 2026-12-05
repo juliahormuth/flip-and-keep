@@ -1,4 +1,4 @@
-package br.com.memdeck.user.application;
+package br.com.flipkeep.user.application;
 
 import java.time.Clock;
 import java.time.Instant;
@@ -7,8 +7,8 @@ import java.util.Optional;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import br.com.memdeck.user.domain.PasswordReset;
-import br.com.memdeck.user.domain.User;
+import br.com.flipkeep.user.domain.PasswordReset;
+import br.com.flipkeep.user.domain.User;
 
 @Service
 @Transactional

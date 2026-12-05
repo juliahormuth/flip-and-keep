@@ -1,4 +1,4 @@
-package br.com.memdeck.friendship.application;
+package br.com.flipkeep.friendship.application;
 
 import java.util.Comparator;
 import java.util.List;
@@ -10,9 +10,9 @@ import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import br.com.memdeck.friendship.domain.Friendship;
-import br.com.memdeck.user.application.UserGateway;
-import br.com.memdeck.user.domain.User;
+import br.com.flipkeep.friendship.domain.Friendship;
+import br.com.flipkeep.user.application.UserGateway;
+import br.com.flipkeep.user.domain.User;
 
 @Service
 @Transactional(readOnly = true)

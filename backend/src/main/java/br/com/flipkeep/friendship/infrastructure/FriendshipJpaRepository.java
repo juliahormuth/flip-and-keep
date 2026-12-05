@@ -1,4 +1,4 @@
-package br.com.memdeck.friendship.infrastructure;
+package br.com.flipkeep.friendship.infrastructure;
 
 import java.util.List;
 import java.util.Optional;
@@ -8,7 +8,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
-import br.com.memdeck.friendship.domain.FriendshipStatus;
+import br.com.flipkeep.friendship.domain.FriendshipStatus;
 
 interface FriendshipJpaRepository extends JpaRepository<FriendshipJpaModel, UUID> {
 

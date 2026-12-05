@@ -1,12 +1,12 @@
-package br.com.memdeck.flashcard.application;
+package br.com.flipkeep.flashcard.application;
 
 import java.util.UUID;
 
 import org.springframework.stereotype.Component;
 
-import br.com.memdeck.deck.application.DeckAccessFinder;
-import br.com.memdeck.flashcard.domain.Flashcard;
-import br.com.memdeck.flashcard.domain.FlashcardNotFoundException;
+import br.com.flipkeep.deck.application.DeckAccessFinder;
+import br.com.flipkeep.flashcard.domain.Flashcard;
+import br.com.flipkeep.flashcard.domain.FlashcardNotFoundException;
 
 @Component
 public class EditableFlashcardFinder {

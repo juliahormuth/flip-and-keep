@@ -1,4 +1,4 @@
-package br.com.memdeck.review.application;
+package br.com.flipkeep.review.application;
 
 import java.time.Clock;
 import java.time.LocalDate;
@@ -6,10 +6,10 @@ import java.time.LocalDate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import br.com.memdeck.deck.application.DeckAccessFinder;
-import br.com.memdeck.flashcard.application.FlashcardGateway;
-import br.com.memdeck.flashcard.domain.FlashcardNotFoundException;
-import br.com.memdeck.review.domain.ReviewSchedule;
+import br.com.flipkeep.deck.application.DeckAccessFinder;
+import br.com.flipkeep.flashcard.application.FlashcardGateway;
+import br.com.flipkeep.flashcard.domain.FlashcardNotFoundException;
+import br.com.flipkeep.review.domain.ReviewSchedule;
 
 @Service
 @Transactional

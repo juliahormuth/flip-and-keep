@@ -6,10 +6,10 @@ COPY backend/src ./src
 RUN mvn -B -q package -DskipTests
 
 FROM eclipse-temurin:21-jre-alpine
-RUN addgroup -S memdeck && adduser -S -G memdeck memdeck
+RUN addgroup -S flipkeep && adduser -S -G flipkeep flipkeep
 WORKDIR /app
 COPY --from=build /build/target/*.jar app.jar
-USER memdeck
+USER flipkeep
 EXPOSE 8080
 HEALTHCHECK --interval=15s --timeout=3s --start-period=60s --retries=5 CMD nc -z localhost 8080 || exit 1
 ENTRYPOINT ["java", "-jar", "/app/app.jar"]

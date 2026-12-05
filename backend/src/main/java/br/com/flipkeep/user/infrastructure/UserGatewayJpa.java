@@ -1,4 +1,4 @@
-package br.com.memdeck.user.infrastructure;
+package br.com.flipkeep.user.infrastructure;
 
 import java.util.Collection;
 import java.util.List;
@@ -8,10 +8,10 @@ import java.util.UUID;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Component;
 
-import br.com.memdeck.user.application.UserGateway;
-import br.com.memdeck.user.domain.EmailAlreadyRegisteredException;
-import br.com.memdeck.user.domain.User;
-import br.com.memdeck.user.domain.UsernameAlreadyTakenException;
+import br.com.flipkeep.user.application.UserGateway;
+import br.com.flipkeep.user.domain.EmailAlreadyRegisteredException;
+import br.com.flipkeep.user.domain.User;
+import br.com.flipkeep.user.domain.UsernameAlreadyTakenException;
 
 @Component
 class UserGatewayJpa implements UserGateway {

@@ -1,4 +1,4 @@
-package br.com.memdeck.friendship.infrastructure;
+package br.com.flipkeep.friendship.infrastructure;
 
 import java.util.List;
 import java.util.Optional;
@@ -6,9 +6,9 @@ import java.util.UUID;
 
 import org.springframework.stereotype.Component;
 
-import br.com.memdeck.friendship.application.FriendshipGateway;
-import br.com.memdeck.friendship.domain.Friendship;
-import br.com.memdeck.friendship.domain.FriendshipStatus;
+import br.com.flipkeep.friendship.application.FriendshipGateway;
+import br.com.flipkeep.friendship.domain.Friendship;
+import br.com.flipkeep.friendship.domain.FriendshipStatus;
 
 @Component
 class FriendshipGatewayJpa implements FriendshipGateway {

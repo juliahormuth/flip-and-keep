@@ -1,11 +1,11 @@
-package br.com.memdeck.friendship.application;
+package br.com.flipkeep.friendship.application;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-import br.com.memdeck.friendship.domain.Friendship;
+import br.com.flipkeep.friendship.domain.Friendship;
 
 public class InMemoryFriendshipGateway implements FriendshipGateway {
 

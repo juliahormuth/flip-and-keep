@@ -1,4 +1,4 @@
-package br.com.memdeck.flashcard.domain;
+package br.com.flipkeep.flashcard.domain;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;

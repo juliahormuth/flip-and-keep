@@ -1,4 +1,4 @@
-package br.com.memdeck.friendship.domain;
+package br.com.flipkeep.friendship.domain;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;

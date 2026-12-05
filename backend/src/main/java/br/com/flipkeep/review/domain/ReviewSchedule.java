@@ -1,4 +1,4 @@
-package br.com.memdeck.review.domain;
+package br.com.flipkeep.review.domain;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;

@@ -1,13 +1,13 @@
-package br.com.memdeck.review.presentation;
+package br.com.flipkeep.review.presentation;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-import br.com.memdeck.deck.domain.DeckNotFoundException;
-import br.com.memdeck.deck.domain.NotDeckParticipantException;
-import br.com.memdeck.flashcard.domain.FlashcardNotFoundException;
+import br.com.flipkeep.deck.domain.DeckNotFoundException;
+import br.com.flipkeep.deck.domain.NotDeckParticipantException;
+import br.com.flipkeep.flashcard.domain.FlashcardNotFoundException;
 
 @RestControllerAdvice(assignableTypes = ReviewController.class)
 class ReviewExceptionHandler {

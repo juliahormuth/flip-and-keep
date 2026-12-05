@@ -1,4 +1,4 @@
-package br.com.memdeck.user.presentation;
+package br.com.flipkeep.user.presentation;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -9,11 +9,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-import br.com.memdeck.security.AuthenticatedUser;
-import br.com.memdeck.security.SessionAuthenticator;
-import br.com.memdeck.user.application.AuthenticateUserUseCase;
-import br.com.memdeck.user.application.RegisterUserUseCase;
-import br.com.memdeck.user.domain.User;
+import br.com.flipkeep.security.AuthenticatedUser;
+import br.com.flipkeep.security.SessionAuthenticator;
+import br.com.flipkeep.user.application.AuthenticateUserUseCase;
+import br.com.flipkeep.user.application.RegisterUserUseCase;
+import br.com.flipkeep.user.domain.User;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;

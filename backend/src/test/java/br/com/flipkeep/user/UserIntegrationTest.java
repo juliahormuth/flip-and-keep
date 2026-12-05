@@ -1,7 +1,7 @@
-package br.com.memdeck.user;
+package br.com.flipkeep.user;
 
-import static br.com.memdeck.AuthTestSupport.csrfCookie;
-import static br.com.memdeck.AuthTestSupport.withCsrf;
+import static br.com.flipkeep.AuthTestSupport.csrfCookie;
+import static br.com.flipkeep.AuthTestSupport.withCsrf;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -15,7 +15,7 @@ import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.MockMvc;
 
-import br.com.memdeck.TestcontainersConfiguration;
+import br.com.flipkeep.TestcontainersConfiguration;
 import jakarta.servlet.http.Cookie;
 
 @SpringBootTest

@@ -1,4 +1,4 @@
-package br.com.memdeck.user.infrastructure;
+package br.com.flipkeep.user.infrastructure;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatCode;
@@ -44,14 +44,14 @@ class SmtpPasswordResetMailerTest {
 
 	@Test
 	void sendsTheCodeFromTheConfiguredAccount() throws Exception {
-		mailer("memdeck@example.com").sendCode("julia@example.com", "123456");
+		mailer("flipkeep@example.com").sendCode("julia@example.com", "123456");
 
 		ArgumentCaptor<MimeMessage> message = ArgumentCaptor.forClass(MimeMessage.class);
 		verify(sender).send(message.capture());
-		assertThat(message.getValue().getFrom()[0].toString()).isEqualTo("Memdeck <memdeck@example.com>");
+		assertThat(message.getValue().getFrom()[0].toString()).isEqualTo("Flip&Keep <flipkeep@example.com>");
 		assertThat(message.getValue().getAllRecipients()[0].toString()).isEqualTo("julia@example.com");
 		assertThat(raw(message.getValue()))
-				.contains("text/plain", "text/html", "123456", "Content-ID: <memdeck-logo>")
+				.contains("text/plain", "text/html", "123456", "Content-ID: <flipkeep-logo>")
 				.doesNotContain("{{");
 	}
 
@@ -66,7 +66,7 @@ class SmtpPasswordResetMailerTest {
 	void doesNotFailTheRequestWhenTheServerRefusesTheMessage() {
 		doThrow(new MailSendException("refused")).when(sender).send(any(MimeMessage.class));
 
-		assertThatCode(() -> mailer("memdeck@example.com").sendCode("julia@example.com", "123456"))
+		assertThatCode(() -> mailer("flipkeep@example.com").sendCode("julia@example.com", "123456"))
 				.doesNotThrowAnyException();
 	}
 }

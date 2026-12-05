@@ -1,8 +1,8 @@
-package br.com.memdeck.review.presentation;
+package br.com.flipkeep.review.presentation;
 
 import java.util.UUID;
 
-import br.com.memdeck.review.application.StudyCard;
+import br.com.flipkeep.review.application.StudyCard;
 
 public record StudyCardResponse(UUID id, String front, String back, boolean newCard) {
 

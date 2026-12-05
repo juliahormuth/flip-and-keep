@@ -1,4 +1,4 @@
-package br.com.memdeck.friendship.application;
+package br.com.flipkeep.friendship.application;
 
 import java.util.Optional;
 import java.util.UUID;
@@ -6,10 +6,10 @@ import java.util.UUID;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import br.com.memdeck.friendship.domain.Friendship;
-import br.com.memdeck.user.application.UserGateway;
-import br.com.memdeck.user.domain.InvalidUserException;
-import br.com.memdeck.user.domain.User;
+import br.com.flipkeep.friendship.domain.Friendship;
+import br.com.flipkeep.user.application.UserGateway;
+import br.com.flipkeep.user.domain.InvalidUserException;
+import br.com.flipkeep.user.domain.User;
 
 @Service
 @Transactional(readOnly = true)

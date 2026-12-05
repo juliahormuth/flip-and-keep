@@ -1,4 +1,4 @@
-package br.com.memdeck.deck.infrastructure;
+package br.com.flipkeep.deck.infrastructure;
 
 import java.util.List;
 import java.util.Optional;

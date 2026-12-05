@@ -1,6 +1,6 @@
-package br.com.memdeck.user.presentation;
+package br.com.flipkeep.user.presentation;
 
-import br.com.memdeck.user.application.AuthenticateUserCommand;
+import br.com.flipkeep.user.application.AuthenticateUserCommand;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 

@@ -1,9 +1,9 @@
-package br.com.memdeck.user.application;
+package br.com.flipkeep.user.application;
 
 import java.util.Optional;
 import java.util.UUID;
 
-import br.com.memdeck.user.domain.PasswordReset;
+import br.com.flipkeep.user.domain.PasswordReset;
 
 public interface PasswordResetGateway {
 

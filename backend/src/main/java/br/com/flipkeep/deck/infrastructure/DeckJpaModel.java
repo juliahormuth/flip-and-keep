@@ -1,9 +1,9 @@
-package br.com.memdeck.deck.infrastructure;
+package br.com.flipkeep.deck.infrastructure;
 
 import java.time.Instant;
 import java.util.UUID;
 
-import br.com.memdeck.deck.domain.Visibility;
+import br.com.flipkeep.deck.domain.Visibility;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;

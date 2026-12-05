@@ -1,4 +1,4 @@
-package br.com.memdeck.friendship.presentation;
+package br.com.flipkeep.friendship.presentation;
 
 import java.util.List;
 
@@ -8,8 +8,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import br.com.memdeck.friendship.application.SearchUserUseCase;
-import br.com.memdeck.security.AuthenticatedUser;
+import br.com.flipkeep.friendship.application.SearchUserUseCase;
+import br.com.flipkeep.security.AuthenticatedUser;
 
 @RestController
 @RequestMapping("/api/users")

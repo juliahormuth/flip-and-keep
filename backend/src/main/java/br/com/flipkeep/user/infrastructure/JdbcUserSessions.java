@@ -1,4 +1,4 @@
-package br.com.memdeck.user.infrastructure;
+package br.com.flipkeep.user.infrastructure;
 
 import java.util.UUID;
 
@@ -6,7 +6,7 @@ import org.springframework.session.FindByIndexNameSessionRepository;
 import org.springframework.session.Session;
 import org.springframework.stereotype.Component;
 
-import br.com.memdeck.user.application.UserSessions;
+import br.com.flipkeep.user.application.UserSessions;
 
 @Component
 class JdbcUserSessions implements UserSessions {

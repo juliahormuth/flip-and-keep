@@ -1,4 +1,4 @@
-package br.com.memdeck.friendship.presentation;
+package br.com.flipkeep.friendship.presentation;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;

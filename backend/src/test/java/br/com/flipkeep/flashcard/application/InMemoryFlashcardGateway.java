@@ -1,4 +1,4 @@
-package br.com.memdeck.flashcard.application;
+package br.com.flipkeep.flashcard.application;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-import br.com.memdeck.flashcard.domain.Flashcard;
+import br.com.flipkeep.flashcard.domain.Flashcard;
 
 public class InMemoryFlashcardGateway implements FlashcardGateway {
 

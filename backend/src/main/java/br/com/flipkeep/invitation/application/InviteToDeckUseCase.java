@@ -1,4 +1,4 @@
-package br.com.memdeck.invitation.application;
+package br.com.flipkeep.invitation.application;
 
 public interface InviteToDeckUseCase {
 

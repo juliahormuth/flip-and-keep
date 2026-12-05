@@ -1,8 +1,8 @@
-package br.com.memdeck.deck.application;
+package br.com.flipkeep.deck.application;
 
 import java.util.UUID;
 
-import br.com.memdeck.deck.domain.Visibility;
+import br.com.flipkeep.deck.domain.Visibility;
 
 public record UpdateDeckCommand(UUID requesterId, UUID deckId, String name, String description,
 		Visibility visibility) {

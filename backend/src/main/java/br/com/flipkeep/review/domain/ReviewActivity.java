@@ -1,4 +1,4 @@
-package br.com.memdeck.review.domain;
+package br.com.flipkeep.review.domain;
 
 import java.time.LocalDate;
 import java.util.Collection;

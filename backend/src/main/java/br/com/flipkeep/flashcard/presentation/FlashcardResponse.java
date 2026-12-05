@@ -1,9 +1,9 @@
-package br.com.memdeck.flashcard.presentation;
+package br.com.flipkeep.flashcard.presentation;
 
 import java.time.Instant;
 import java.util.UUID;
 
-import br.com.memdeck.flashcard.domain.Flashcard;
+import br.com.flipkeep.flashcard.domain.Flashcard;
 
 public record FlashcardResponse(UUID id, UUID deckId, String front, String back, Instant createdAt) {
 

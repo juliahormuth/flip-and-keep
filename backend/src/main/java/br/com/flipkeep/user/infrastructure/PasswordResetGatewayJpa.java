@@ -1,12 +1,12 @@
-package br.com.memdeck.user.infrastructure;
+package br.com.flipkeep.user.infrastructure;
 
 import java.util.Optional;
 import java.util.UUID;
 
 import org.springframework.stereotype.Component;
 
-import br.com.memdeck.user.application.PasswordResetGateway;
-import br.com.memdeck.user.domain.PasswordReset;
+import br.com.flipkeep.user.application.PasswordResetGateway;
+import br.com.flipkeep.user.domain.PasswordReset;
 
 @Component
 class PasswordResetGatewayJpa implements PasswordResetGateway {

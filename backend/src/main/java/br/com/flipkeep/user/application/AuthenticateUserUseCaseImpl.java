@@ -1,4 +1,4 @@
-package br.com.memdeck.user.application;
+package br.com.flipkeep.user.application;
 
 import java.time.Clock;
 import java.time.Duration;
@@ -9,11 +9,11 @@ import java.util.Optional;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import br.com.memdeck.user.domain.InvalidCredentialsException;
-import br.com.memdeck.user.domain.InvalidUserException;
-import br.com.memdeck.user.domain.PasswordPolicy;
-import br.com.memdeck.user.domain.TooManyLoginAttemptsException;
-import br.com.memdeck.user.domain.User;
+import br.com.flipkeep.user.domain.InvalidCredentialsException;
+import br.com.flipkeep.user.domain.InvalidUserException;
+import br.com.flipkeep.user.domain.PasswordPolicy;
+import br.com.flipkeep.user.domain.TooManyLoginAttemptsException;
+import br.com.flipkeep.user.domain.User;
 
 @Service
 @Transactional(noRollbackFor = InvalidCredentialsException.class)

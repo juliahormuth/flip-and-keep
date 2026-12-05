@@ -1,4 +1,4 @@
-package br.com.memdeck.flashcard.infrastructure;
+package br.com.flipkeep.flashcard.infrastructure;
 
 import java.util.List;
 import java.util.Optional;
@@ -6,8 +6,8 @@ import java.util.UUID;
 
 import org.springframework.stereotype.Component;
 
-import br.com.memdeck.flashcard.application.FlashcardGateway;
-import br.com.memdeck.flashcard.domain.Flashcard;
+import br.com.flipkeep.flashcard.application.FlashcardGateway;
+import br.com.flipkeep.flashcard.domain.Flashcard;
 
 @Component
 class FlashcardGatewayJpa implements FlashcardGateway {

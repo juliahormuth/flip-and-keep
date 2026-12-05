@@ -1,8 +1,8 @@
-# Memdeck - Backend
+# Flip&Keep - Backend
 
 **Português** | [English](README.en.md) | [Deutsch](README.de.md)
 
-API REST do Memdeck, feita com Java 21, Spring Boot 4.1, Spring Data JPA, PostgreSQL e Flyway.
+API REST do Flip&Keep, feita com Java 21, Spring Boot 4.1, Spring Data JPA, PostgreSQL e Flyway.
 
 ## Requisitos
 

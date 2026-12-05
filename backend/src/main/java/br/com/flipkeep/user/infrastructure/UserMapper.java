@@ -1,6 +1,6 @@
-package br.com.memdeck.user.infrastructure;
+package br.com.flipkeep.user.infrastructure;
 
-import br.com.memdeck.user.domain.User;
+import br.com.flipkeep.user.domain.User;
 
 final class UserMapper {
 
