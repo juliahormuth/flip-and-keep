@@ -24,7 +24,7 @@ export function PublicLayout() {
 		<div className={styles.page}>
 			<aside className={styles.brand}>
 				<img className={styles.logo} src="/logo.png" alt="" />
-				<span className={styles.name}>memdeck</span>
+				<span className={styles.name}>Flip&amp;Keep</span>
 				<p className={styles.tagline}>Revise antes de esquecer.</p>
 				<p className={styles.description}>
 					Flashcards com repetição espaçada: você revisa cada cartão no momento certo e guarda mais do que estuda.

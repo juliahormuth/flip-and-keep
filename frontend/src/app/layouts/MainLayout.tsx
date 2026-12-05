@@ -42,7 +42,7 @@ export function MainLayout() {
 			<div className={styles.sidebar}>
 				<div className={styles.brand}>
 					<img className={styles.logo} src="/logo.png" alt="" />
-					<span>Memdeck</span>
+					<span>Flip&amp;Keep</span>
 				</div>
 				<nav className={styles.nav} aria-label="Menu principal">
 					<ul className={styles.navList}>
