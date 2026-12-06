@@ -18,8 +18,4 @@ Web platform to create and review flashcard decks with spaced repetition. It wor
 - **Back end:** Java 21, Spring Boot 4, Spring Data JPA, Flyway
 - **Database:** PostgreSQL
 - **Front end:** TypeScript, React, Vite
-- **CI/CD (planned):** GitHub Actions
-
-## Status
-
-Under development. Documentation in progress.
+- **CI/CD:** GitHub Actions
