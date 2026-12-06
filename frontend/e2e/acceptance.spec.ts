@@ -497,7 +497,7 @@ test.describe('discovery', () => {
 	async function search(page: Page, term: string): Promise<void> {
 		await menu(page, 'Explorar').click();
 		await page.getByLabel('Pesquisar baralhos públicos').fill(term);
-		await page.getByRole('button', { name: 'Pesquisar' }).click();
+		await page.getByLabel('Pesquisar baralhos públicos').press('Enter');
 	}
 
 	test('CT31 finds a public deck by name', async ({ ana, join }, testInfo) => {
@@ -585,9 +585,9 @@ test.describe('review and ranking', () => {
 
 		const entries = bruno.page.getByRole('list', { name: 'Ranking do baralho' }).getByRole('listitem');
 		await expect(entries).toHaveCount(2);
-		await expect(entries.first()).toContainText(bruno.name);
+		await expect(entries.first()).toContainText(`@${bruno.username}`);
 		await expect(entries.first()).toContainText('1 flashcard revisado');
-		await expect(entries.last()).toContainText(ana.name);
+		await expect(entries.last()).toContainText(`@${ana.username}`);
 		await entries.first().scrollIntoViewIfNeeded();
 		await evidence(bruno.page, testInfo);
 	});
@@ -749,7 +749,7 @@ test.describe('friends', () => {
 		await ana.page.goto('/');
 
 		const activity = ana.page.getByRole('list', { name: 'Atividade dos amigos' }).getByRole('listitem');
-		await expect(activity).toContainText(`${bruno.name} revisou 1 flashcard`);
+		await expect(activity).toContainText(`@${bruno.username} revisou 1 flashcard`);
 		await expect(activity).toContainText('Hoje');
 		await expect(ana.page.getByText('Segredo do Bruno')).toHaveCount(0);
 		await evidence(ana.page, testInfo, { message: await text(activity) });

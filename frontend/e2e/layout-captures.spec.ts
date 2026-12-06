@@ -56,7 +56,7 @@ test.describe('captures for the report (set CAPTURE_DIR to save them)', () => {
 		await registerThroughTheUi(reader, readerEmail);
 		await reader.getByRole('navigation', { name: 'Menu principal' }).getByRole('link', { name: 'Explorar' }).click();
 		await reader.getByLabel('Pesquisar baralhos públicos').fill('Anatomia humana');
-		await reader.getByRole('button', { name: 'Pesquisar' }).click();
+		await reader.getByLabel('Pesquisar baralhos públicos').press('Enter');
 		await expect(reader.getByRole('link', { name: 'Anatomia humana' }).first()).toBeVisible();
 		await reader.screenshot({ path: `${captureDir}/${name}-explorar.png`, fullPage: true });
 		await page.getByRole('link', { name: 'Adicionar participante' }).click();

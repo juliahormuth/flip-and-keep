@@ -94,7 +94,7 @@ test('a friend request is sent by e-mail, accepted by the other person, and the 
 	await studyAll(friend.page, deckUrl);
 	await page.goto('/');
 	const activity = page.getByRole('list', { name: 'Atividade dos amigos' });
-	await expect(activity.getByRole('listitem')).toContainText('Amiga Carla revisou 1 flashcard');
+	await expect(activity.getByRole('listitem')).toContainText(`@${usernameFor(friend.email)} revisou 1 flashcard`);
 	await expect(activity.getByRole('listitem')).toContainText('Hoje');
 	await expect(page.getByText('Segredo da Carla')).toHaveCount(0);
 	await friend.page.goto('/friends');

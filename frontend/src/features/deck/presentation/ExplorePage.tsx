@@ -36,9 +36,6 @@ export function ExplorePage() {
 					value={typed}
 					onChange={(event) => setTyped(event.target.value)}
 				/>
-				<button type="submit" className={styles.submit}>
-					Pesquisar
-				</button>
 			</form>
 			{isPending && <p role="status">Pesquisando...</p>}
 			{isError && (

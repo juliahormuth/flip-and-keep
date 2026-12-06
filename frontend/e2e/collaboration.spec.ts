@@ -53,7 +53,7 @@ test('an invited editor accepts, adds flashcards to a private deck, and the owne
 	await guest.page.getByRole('button', { name: 'Salvar flashcard' }).click();
 	await expect(guest.page.getByRole('listitem').filter({ hasText: 'Qual osso é a clavícula?' })).toBeVisible();
 
-	await page.reload();
+	await page.goto(deckUrl);
 	await page.getByRole('button', { name: 'Exibir flashcards' }).click();
 	await expect(page.getByRole('listitem').filter({ hasText: 'Qual osso é a clavícula?' })).toBeVisible();
 	await page.getByRole('link', { name: 'Gerenciar' }).click();

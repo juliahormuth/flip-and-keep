@@ -18,7 +18,7 @@ test('a user finds a public deck of someone else, joins it and sees it on the ho
 	await registerThroughTheUi(reader, uniqueEmail());
 	await reader.getByRole('navigation', { name: 'Menu principal' }).getByRole('link', { name: 'Explorar' }).click();
 	await reader.getByLabel('Pesquisar baralhos públicos').fill(name);
-	await reader.getByRole('button', { name: 'Pesquisar' }).click();
+	await reader.getByLabel('Pesquisar baralhos públicos').press('Enter');
 
 	const results = reader.getByRole('list', { name: 'Baralhos públicos' });
 	await expect(results.getByRole('link', { name })).toBeVisible();
@@ -52,11 +52,11 @@ test('the search ignores private decks, matches the description and says when no
 	await registerThroughTheUi(reader, uniqueEmail());
 	await reader.goto('/explore');
 	await reader.getByLabel('Pesquisar baralhos públicos').fill(publicName.split(' ')[1]!);
-	await reader.getByRole('button', { name: 'Pesquisar' }).click();
+	await reader.getByLabel('Pesquisar baralhos públicos').press('Enter');
 	await expect(reader.getByRole('link', { name: publicName })).toBeVisible();
 
 	await reader.getByLabel('Pesquisar baralhos públicos').fill(privateName);
-	await reader.getByRole('button', { name: 'Pesquisar' }).click();
+	await reader.getByLabel('Pesquisar baralhos públicos').press('Enter');
 	await expect(reader.getByText(`Nenhum baralho público encontrado para "${privateName}".`)).toBeVisible();
 	await readerContext.close();
 });
