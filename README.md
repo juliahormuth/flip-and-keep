@@ -18,8 +18,4 @@ Plataforma web para criação e revisão de baralhos de flashcards com repetiç�
 - **Back end:** Java 21, Spring Boot 4, Spring Data JPA, Flyway
 - **Banco de dados:** PostgreSQL
 - **Front end:** TypeScript, React, Vite
-- **CI/CD (planejado):** GitHub Actions
-
-## Status
-
-Em desenvolvimento. Documentação em construção.
+- **CI/CD:** GitHub Actions
