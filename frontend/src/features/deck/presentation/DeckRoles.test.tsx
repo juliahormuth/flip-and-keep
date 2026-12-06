@@ -32,7 +32,7 @@ describe('deck page by role', () => {
 		await userEvent.click(await screen.findByRole('button', { name: 'Exibir flashcards' }));
 		expect(await screen.findByRole('link', { name: 'Editar flashcard' })).toBeInTheDocument();
 		expect(screen.getByRole('button', { name: 'Excluir flashcard' })).toBeInTheDocument();
-		expect(screen.getByText('Você participa como Editor')).toBeInTheDocument();
+		expect(screen.getByText('Editor')).toBeInTheDocument();
 		expect(screen.queryByRole('link', { name: /^Editar$/ })).not.toBeInTheDocument();
 		expect(screen.queryByRole('button', { name: /^Excluir$/ })).not.toBeInTheDocument();
 		expect(screen.queryByRole('button', { name: 'Participar' })).not.toBeInTheDocument();
@@ -46,7 +46,7 @@ describe('deck page by role', () => {
 		await screen.findByText('Úmero?');
 
 		expect(screen.getByRole('link', { name: 'Estudar' })).toBeInTheDocument();
-		expect(screen.getByText('Você participa como Leitor')).toBeInTheDocument();
+		expect(screen.getByText('Leitor')).toBeInTheDocument();
 		expect(screen.queryByRole('link', { name: 'Novo flashcard' })).not.toBeInTheDocument();
 		expect(screen.queryByRole('link', { name: 'Editar flashcard' })).not.toBeInTheDocument();
 	});

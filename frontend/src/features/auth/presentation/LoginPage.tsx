@@ -29,7 +29,7 @@ export function LoginPage() {
 	return (
 		<section className={styles.card}>
 			<h1 className={styles.title}>Entrar</h1>
-			<p className={styles.subtitle}>Que bom ver você de novo.</p>
+			<p className={styles.subtitle}>Que bom te ver de novo! Continue revisando.</p>
 			<form className={styles.form} noValidate onSubmit={handleSubmit((values) => login.mutate(values))}>
 				{passwordChanged && !login.isError && (
 					<p role="status" className={styles.notice}>

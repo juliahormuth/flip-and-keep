@@ -129,13 +129,15 @@ async function searchUser(page: Page, scope: Page | Locator, username: string): 
 }
 
 async function openInviteDialog(page: Page): Promise<Locator> {
-	await page.getByRole('button', { name: 'Adicionar participante' }).click();
-	return page.getByRole('dialog', { name: 'Adicionar participante' });
+	if (!page.url().endsWith('/participants')) {
+		await page.getByRole('link', { name: 'Adicionar participante' }).click();
+	}
+	return page.locator('main');
 }
 
 async function invite(owner: Page, guest: Person, role: 'Leitor' | 'Editor'): Promise<void> {
 	const dialog = await openInviteDialog(owner);
-	await dialog.getByLabel('Papel').selectOption({ label: role });
+	await dialog.getByLabel(role, { exact: true }).check({ force: true });
 	await searchUser(owner, dialog, guest.username);
 	await dialog.getByRole('button', { name: 'Convidar' }).click();
 	await expect(owner.getByText(/Convite enviado para/)).toBeVisible();
@@ -654,6 +656,7 @@ test.describe('collaboration', () => {
 		const { bruno, url } = await invitedMember(ana, join, 'Leitor');
 		await ana.page.reload();
 
+		await ana.page.getByRole('link', { name: 'Gerenciar' }).click();
 		await ana.page.getByRole('button', { name: `Remover ${bruno.name}` }).click();
 		await ana.page.getByRole('alertdialog').getByRole('button', { name: 'Remover' }).click();
 

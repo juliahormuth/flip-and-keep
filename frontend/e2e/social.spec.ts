@@ -137,7 +137,7 @@ test('the ranking shows the participants of the deck by reviewed flashcards and 
 
 	await outsider.page.goto(deckUrl);
 	await expect(outsider.page.getByRole('heading', { name: 'Ranking de teste' })).toBeVisible();
-	await expect(outsider.page.getByRole('heading', { name: 'Ranking', exact: true })).toHaveCount(0);
+	await expect(outsider.page.getByRole('heading', { name: 'Ranking de revisões' })).toHaveCount(0);
 
 	await reader.page.goto(deckUrl);
 	await reader.page.getByRole('button', { name: 'Participar' }).click();
@@ -147,7 +147,7 @@ test('the ranking shows the participants of the deck by reviewed flashcards and 
 
 	const ranking = reader.page.getByRole('list', { name: 'Ranking do baralho' });
 	await expect(ranking.getByRole('listitem')).toHaveCount(2);
-	await expect(ranking.getByRole('listitem').first()).toContainText('1º');
+	await expect(ranking.getByRole('listitem').first()).toContainText('1');
 	await expect(ranking.getByRole('listitem').first()).toContainText('(você)');
 	await expect(ranking.getByRole('listitem').first()).toContainText('2 flashcards revisados');
 	await expect(ranking.getByRole('listitem').last()).toContainText('0 flashcards revisados');

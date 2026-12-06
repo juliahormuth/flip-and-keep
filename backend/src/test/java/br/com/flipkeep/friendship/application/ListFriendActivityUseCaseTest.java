@@ -54,9 +54,9 @@ class ListFriendActivityUseCaseTest {
 		reviewed(bruno, TODAY, 1);
 
 		assertThat(useCase.execute(me.getId()))
-				.extracting(FriendActivity::name, FriendActivity::day, FriendActivity::reviewedFlashcards)
-				.containsExactly(tuple("Bruno", TODAY, 1L), tuple("Marcia", TODAY, 2L),
-						tuple("Marcia", TODAY.minusDays(1), 3L));
+				.extracting(FriendActivity::username, FriendActivity::day, FriendActivity::reviewedFlashcards)
+				.containsExactly(tuple("bruno", TODAY, 1L), tuple("marcia", TODAY, 2L),
+						tuple("marcia", TODAY.minusDays(1), 3L));
 	}
 
 	@Test

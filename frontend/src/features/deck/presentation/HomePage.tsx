@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Alert } from '../../../shared/ui/Alert';
 import { Button } from '../../../shared/ui/Button';
 import { ButtonLink } from '../../../shared/ui/ButtonLink';
+import { FlameIcon } from '../../../shared/ui/icons';
+import { useProfile } from '../../profile/presentation/profileQueries';
 import { FriendActivityFeed } from '../../friendship/presentation/FriendActivityFeed';
 import { filterDecks } from '../domain/deckFilter';
 import type { DeckFilter } from '../domain/deckFilter';
@@ -17,13 +19,23 @@ const filters: { value: DeckFilter; label: string }[] = [
 
 export function HomePage() {
 	const { data: decks, isPending, isError, refetch } = useMyDecks();
+	const { data: profile } = useProfile();
+	const streakDays = profile?.streakDays ?? 0;
 	const [filter, setFilter] = useState<DeckFilter>('ALL');
 	const visibleDecks = decks ? filterDecks(decks, filter) : [];
 
 	return (
 		<div className={styles.page}>
 			<header>
-				<h1 className={styles.title}>Início</h1>
+				<div className={styles.titleRow}>
+					<h1 className={styles.title}>Início</h1>
+					{streakDays > 0 && (
+						<span className={styles.streak} role="status" aria-label={`${streakDays} ${streakDays === 1 ? 'dia seguido' : 'dias seguidos'}`}>
+							<FlameIcon size={18} />
+							{streakDays}
+						</span>
+					)}
+				</div>
 				<p className={styles.subtitle}>
 					{decks && decks.length > 0
 						? `${visibleDecks.length} ${visibleDecks.length === 1 ? 'baralho' : 'baralhos'}`

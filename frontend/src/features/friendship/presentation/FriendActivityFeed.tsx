@@ -20,7 +20,7 @@ export function FriendActivityFeed() {
 						<li key={`${entry.userId}-${entry.day}`} className={styles.row}>
 							<Avatar avatar={entry.avatar} size={36} />
 							<span className={styles.text}>
-								<strong>{entry.name}</strong> revisou {entry.reviewedFlashcards}{' '}
+								<strong>@{entry.username}</strong> revisou {entry.reviewedFlashcards}{' '}
 								{entry.reviewedFlashcards === 1 ? 'flashcard' : 'flashcards'}
 							</span>
 							<time className={styles.day} dateTime={entry.day}>

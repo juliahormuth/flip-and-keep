@@ -33,6 +33,7 @@ import br.com.flipkeep.deck.application.RemoveDeckMemberUseCase;
 import br.com.flipkeep.deck.domain.DeckMemberNotFoundException;
 import br.com.flipkeep.deck.domain.DeckNotFoundException;
 import br.com.flipkeep.deck.domain.DeckRole;
+import br.com.flipkeep.user.domain.Avatar;
 import br.com.flipkeep.deck.domain.NotDeckOwnerException;
 import br.com.flipkeep.deck.domain.OwnerCannotLeaveException;
 import br.com.flipkeep.security.AuthenticatedUser;
@@ -64,12 +65,14 @@ class DeckMemberControllerTest {
 	@Test
 	void listsTheMembers() throws Exception {
 		when(listMembers.execute(DECK_ID, USER_ID)).thenReturn(
-				List.of(new DeckMemberView(MEMBER_ID, "Rita", DeckRole.READER, Instant.parse("2026-01-01T10:00:00Z"))));
+				List.of(new DeckMemberView(MEMBER_ID, "Rita", "rita", Avatar.DOG, DeckRole.READER, Instant.parse("2026-01-01T10:00:00Z"))));
 
 		mockMvc.perform(get(URL).with(authentication(USER)))
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$[0].userId").value(MEMBER_ID.toString()))
 				.andExpect(jsonPath("$[0].name").value("Rita"))
+				.andExpect(jsonPath("$[0].username").value("rita"))
+				.andExpect(jsonPath("$[0].avatar").value("DOG"))
 				.andExpect(jsonPath("$[0].role").value("READER"));
 	}
 

@@ -10,6 +10,7 @@ const editorInvitation = {
 	deckId: 'd1',
 	deckName: 'Anatomia',
 	inviterName: 'Olivia',
+	inviterUsername: 'olivia.s',
 	role: 'EDITOR',
 	createdAt: '2026-01-01T12:00:00Z',
 };
@@ -60,7 +61,7 @@ describe('InvitationsPage', () => {
 
 		expect(await screen.findByRole('heading', { name: 'Anatomia' })).toBeInTheDocument();
 		expect(router.state.location.pathname).toBe('/decks/d1');
-		expect(screen.getByText('Você participa como Editor')).toBeInTheDocument();
+		expect(screen.getByText('Editor')).toBeInTheDocument();
 	});
 
 	it('declines an invitation and removes it from the list', async () => {

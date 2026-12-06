@@ -41,7 +41,8 @@ public class ListMyInvitationsUseCaseImpl implements ListMyInvitationsUseCase {
 				.sorted(Comparator.comparing(Invitation::getCreatedAt).reversed())
 				.map(invitation -> new MyInvitationView(invitation.getId(), invitation.getDeckId(),
 						decksById.get(invitation.getDeckId()).getName(),
-						invitersById.get(invitation.getInviterId()).getName(), invitation.getRole(),
+						invitersById.get(invitation.getInviterId()).getName(),
+						invitersById.get(invitation.getInviterId()).getUsername(), invitation.getRole(),
 						invitation.getCreatedAt()))
 				.toList();
 	}

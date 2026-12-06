@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router';
+import { BackLink } from '../../../shared/ui/BackLink';
 import { DeckForm } from './DeckForm';
 import styles from './DeckFormPage.module.css';
 import { messageForDeckError } from './deckMessages';
@@ -10,6 +11,7 @@ export function NewDeckPage() {
 
 	return (
 		<section className={styles.page}>
+			<BackLink to="/">Voltar</BackLink>
 			<h1 className={styles.title}>Novo baralho</h1>
 			<p className={styles.subtitle}>Escolha o nome e quem pode acessar o baralho.</p>
 			<DeckForm

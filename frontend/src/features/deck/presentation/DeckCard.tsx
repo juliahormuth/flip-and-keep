@@ -1,12 +1,11 @@
-import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { LayersIcon } from '../../../shared/ui/icons';
 import type { Deck } from '../domain/Deck';
-import { roleLabels } from './deckMessages';
+import { RoleBadge } from './RoleBadge';
 import styles from './DeckCard.module.css';
 import { VisibilityBadge } from './VisibilityBadge';
 
-export function DeckCard({ deck, action }: { deck: Deck; action?: ReactNode }) {
+export function DeckCard({ deck }: { deck: Deck }) {
 	return (
 		<article className={styles.card}>
 			<div className={styles.top}>
@@ -14,7 +13,7 @@ export function DeckCard({ deck, action }: { deck: Deck; action?: ReactNode }) {
 					<LayersIcon size={24} />
 				</span>
 				<div className={styles.badges}>
-					{deck.role && <span className={styles.role}>{roleLabels[deck.role]}</span>}
+					{deck.role && <RoleBadge role={deck.role} />}
 					<VisibilityBadge visibility={deck.visibility} />
 				</div>
 			</div>
@@ -29,9 +28,9 @@ export function DeckCard({ deck, action }: { deck: Deck; action?: ReactNode }) {
 				<p className={styles.empty}>Sem descrição</p>
 			)}
 			<p className={styles.footer}>
+				<LayersIcon size={14} />
 				Criado em {new Date(deck.createdAt).toLocaleDateString('pt-BR', { dateStyle: 'medium' })}
 			</p>
-			{action && <div className={styles.action}>{action}</div>}
 		</article>
 	);
 }

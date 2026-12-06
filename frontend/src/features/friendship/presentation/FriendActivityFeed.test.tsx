@@ -16,8 +16,8 @@ describe('friend activity on the home page', () => {
 		server.use(
 			http.get(path, () =>
 				HttpResponse.json([
-					{ userId: 'u2', name: 'Márcia', avatar: 'DOG', day: today, reviewedFlashcards: 5 },
-					{ userId: 'u2', name: 'Márcia', avatar: 'DOG', day: '2020-01-02', reviewedFlashcards: 1 },
+					{ userId: 'u2', username: 'marcia', avatar: 'DOG', day: today, reviewedFlashcards: 5 },
+					{ userId: 'u2', username: 'marcia', avatar: 'DOG', day: '2020-01-02', reviewedFlashcards: 1 },
 				]),
 			),
 		);
@@ -26,9 +26,9 @@ describe('friend activity on the home page', () => {
 		const list = await screen.findByRole('list', { name: 'Atividade dos amigos' });
 		const [first, second] = within(list).getAllByRole('listitem');
 
-		expect(first).toHaveTextContent('Márcia revisou 5 flashcards');
+		expect(first).toHaveTextContent('@marcia revisou 5 flashcards');
 		expect(first).toHaveTextContent('Hoje');
-		expect(second).toHaveTextContent('Márcia revisou 1 flashcard');
+		expect(second).toHaveTextContent('@marcia revisou 1 flashcard');
 		expect(second).toHaveTextContent('2 de janeiro');
 	});
 

@@ -91,3 +91,21 @@
 .noMatch {
 	color: var(--color-blue-dark);
 }
+
+.titleRow {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.streak {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 4px 12px 4px 10px;
+	font-weight: 800;
+	color: var(--color-streak);
+	background: var(--color-streak-pale);
+	border-radius: 999px;
+}

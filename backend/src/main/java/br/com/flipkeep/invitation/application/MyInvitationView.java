@@ -5,6 +5,6 @@ import java.util.UUID;
 
 import br.com.flipkeep.deck.domain.DeckRole;
 
-public record MyInvitationView(UUID id, UUID deckId, String deckName, String inviterName, DeckRole role,
+public record MyInvitationView(UUID id, UUID deckId, String deckName, String inviterName, String inviterUsername, DeckRole role,
 		Instant createdAt) {
 }

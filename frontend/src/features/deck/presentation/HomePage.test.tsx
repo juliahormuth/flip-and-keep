@@ -125,4 +125,25 @@ describe('HomePage', () => {
 		expect(await screen.findByRole('heading', { level: 1, name: 'English' })).toBeInTheDocument();
 		expect(screen.getByText('Daily words')).toBeInTheDocument();
 	});
+
+	it('shows the streak next to the title only when there are consecutive days', async () => {
+		server.use(
+			http.get('*/api/decks', () => HttpResponse.json([english])),
+			http.get('*/api/users/me', () =>
+				HttpResponse.json({ id: 'u1', name: 'Julia', username: 'julia', email: 'julia@example.com', avatar: 'CAT', reviewedDays: 5, streakDays: 3, friends: 0 }),
+			),
+		);
+		renderApp('/');
+
+		expect(await screen.findByRole('status', { name: '3 dias seguidos' })).toHaveTextContent('3');
+	});
+
+	it('hides the streak when it is zero', async () => {
+		server.use(http.get('*/api/decks', () => HttpResponse.json([english])));
+		renderApp('/');
+
+		await screen.findByRole('list', { name: 'Seus baralhos' });
+
+		expect(screen.queryByRole('status', { name: /dia/ })).not.toBeInTheDocument();
+	});
 });

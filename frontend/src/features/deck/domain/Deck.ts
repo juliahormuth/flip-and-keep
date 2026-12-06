@@ -14,6 +14,8 @@ export interface Deck {
 export interface DeckMember {
 	userId: string;
 	name: string;
+	username: string;
+	avatar: string;
 	role: Exclude<DeckRole, 'OWNER'>;
 	joinedAt: string;
 }

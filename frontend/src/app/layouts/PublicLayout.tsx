@@ -3,17 +3,19 @@ import styles from './PublicLayout.module.css';
 
 function ForgettingCurve() {
 	return (
-		<svg className={styles.curve} viewBox="0 0 320 130" aria-hidden="true" focusable="false">
-			<g fill="none" stroke="#aecde6" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-				<path d="M8 18 C 38 18, 62 70, 100 96" />
-				<path d="M100 96 L100 30" strokeDasharray="2 7" />
-				<path d="M100 30 C 130 30, 158 66, 196 84" />
-				<path d="M196 84 L196 38" strokeDasharray="2 7" />
-				<path d="M196 38 C 226 38, 262 58, 312 68" />
-			</g>
-			<g fill="#6aafe8">
-				<circle cx="100" cy="30" r="5" />
-				<circle cx="196" cy="38" r="5" />
+		<svg className={styles.curve} viewBox="0 0 496 220" aria-hidden="true" focusable="false">
+			<path d="M28 24 V196 H476" fill="none" stroke="#82a1bc" strokeWidth="1.5" />
+			<path d="M30 34 C70 140 120 178 470 186" fill="none" stroke="#82a1bc" strokeWidth="2" strokeDasharray="6 6" />
+			<path
+				d="M30 34 C55 110 90 136 140 142 L140 34 C175 92 205 108 260 112 L260 34 C300 70 340 80 400 82 L400 34 C425 52 450 56 470 57"
+				fill="none"
+				stroke="#6aafe8"
+				strokeWidth="3"
+			/>
+			<g fill="#fff">
+				<circle cx="140" cy="34" r="5" />
+				<circle cx="260" cy="34" r="5" />
+				<circle cx="400" cy="34" r="5" />
 			</g>
 		</svg>
 	);
@@ -23,13 +25,20 @@ export function PublicLayout() {
 	return (
 		<div className={styles.page}>
 			<aside className={styles.brand}>
-				<img className={styles.logo} src="/logo.png" alt="" />
-				<span className={styles.name}>Flip&amp;Keep</span>
+				<div className={styles.identity}>
+					<img className={styles.logo} src="/logo.png" alt="" />
+					<span className={styles.name}>Flip&amp;Keep</span>
+				</div>
 				<p className={styles.tagline}>Revise antes de esquecer.</p>
 				<p className={styles.description}>
-					Flashcards com repetição espaçada: você revisa cada cartão no momento certo e guarda mais do que estuda.
+					Crie baralhos de flashcards, revise no momento certo com repetição espaçada e acompanhe sua evolução
+					junto com seus amigos.
 				</p>
 				<ForgettingCurve />
+				<p className={styles.caption}>
+					Cada revisão (●) reforça a memória e deixa o esquecimento mais lento. Sem revisar <span className={styles.nowrap}>(- -)</span>, a maior parte
+					do conteúdo se perde em poucos dias.
+				</p>
 			</aside>
 			<main className={styles.content}>
 				<Outlet />

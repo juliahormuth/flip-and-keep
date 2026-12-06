@@ -37,7 +37,7 @@ export function InvitationsPage() {
 						<li key={invitation.id} className={styles.card}>
 							<div className={styles.text}>
 								<p>
-									<strong>{invitation.inviterName}</strong> convidou você para o baralho <strong>{invitation.deckName}</strong> como{' '}
+									<strong>{invitation.inviterName}</strong> (@{invitation.inviterUsername}) convidou você para o baralho <strong>{invitation.deckName}</strong> como{' '}
 									<strong>{roleLabels[invitation.role]}</strong>.
 								</p>
 								<p className={styles.hint}>{roleDescriptions[invitation.role]}</p>

@@ -14,12 +14,13 @@ async function newUser(browser: Browser): Promise<{ page: Page; email: string; c
 }
 
 async function invite(page: Page, email: string, role: 'Leitor' | 'Editor'): Promise<void> {
-	await page.getByRole('button', { name: 'Adicionar participante' }).click();
-	const dialog = page.getByRole('dialog', { name: 'Adicionar participante' });
-	await dialog.getByLabel('Papel').selectOption({ label: role });
-	await dialog.getByLabel('Nome de usuário').fill(usernameFor(email));
-	await dialog.getByRole('button', { name: 'Pesquisar' }).click();
-	await dialog.getByRole('button', { name: 'Convidar' }).click();
+	if (!page.url().endsWith('/participants')) {
+		await page.getByRole('link', { name: 'Adicionar participante' }).click();
+	}
+	await page.getByLabel(role, { exact: true }).check({ force: true });
+	await page.getByLabel('Nome de usuário').fill(usernameFor(email));
+	await page.getByRole('button', { name: 'Pesquisar' }).click();
+	await page.getByRole('button', { name: 'Convidar' }).click();
 	await expect(page.getByText(/Convite enviado para/)).toBeVisible();
 }
 
@@ -55,6 +56,7 @@ test('an invited editor accepts, adds flashcards to a private deck, and the owne
 	await page.reload();
 	await page.getByRole('button', { name: 'Exibir flashcards' }).click();
 	await expect(page.getByRole('listitem').filter({ hasText: 'Qual osso é a clavícula?' })).toBeVisible();
+	await page.getByRole('link', { name: 'Gerenciar' }).click();
 	await page.getByRole('button', { name: 'Remover Pessoa de Teste' }).click();
 	await page.getByRole('alertdialog').getByRole('button', { name: 'Remover' }).click();
 	await expect(page.getByText('Apenas você')).toBeVisible();
@@ -96,12 +98,9 @@ test('declining keeps the guest out, and an unknown username is reported without
 	await createDeckThroughTheUi(page, 'Recusas');
 	const guest = await newUser(browser);
 	await invite(page, guest.email, 'Leitor');
-	await page.getByRole('button', { name: 'Adicionar participante' }).click();
-	const dialog = page.getByRole('dialog', { name: 'Adicionar participante' });
-	await dialog.getByLabel('Nome de usuário').fill('ninguem_aqui');
-	await dialog.getByRole('button', { name: 'Pesquisar' }).click();
-	await expect(dialog.getByText('Nenhum usuário encontrado.')).toBeVisible();
-	await dialog.getByRole('button', { name: 'Cancelar' }).click();
+	await page.getByLabel('Nome de usuário').fill('ninguem_aqui');
+	await page.getByRole('button', { name: 'Pesquisar' }).click();
+	await expect(page.getByText('Nenhum usuário encontrado.')).toBeVisible();
 	await expect(page.getByRole('list', { name: 'Convites pendentes' }).getByRole('listitem')).toHaveCount(1);
 
 	await guest.page.goto('/invitations');

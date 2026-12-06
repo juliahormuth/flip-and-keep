@@ -1,13 +1,14 @@
 export interface Friend {
 	userId: string;
 	name: string;
+	username: string;
 	avatar: string;
 	since: string;
 }
 
 export interface FriendActivity {
 	userId: string;
-	name: string;
+	username: string;
 	avatar: string;
 	day: string;
 	reviewedFlashcards: number;
@@ -30,6 +31,7 @@ export interface FriendRequest {
 	direction: FriendRequestDirection;
 	userId: string;
 	name: string;
+	username: string;
 	avatar: string;
 	createdAt: string;
 }

@@ -148,12 +148,12 @@ class ReviewControllerTest {
 	void showsTheRankingMarkingTheLoggedUser() throws Exception {
 		UUID other = UUID.randomUUID();
 		when(getDeckRanking.execute(DECK_ID, USER_ID)).thenReturn(List.of(
-				new RankingEntry(1, other, "Rita", Avatar.DOG, 9), new RankingEntry(2, USER_ID, "Julia", Avatar.CAT, 4)));
+				new RankingEntry(1, other, "rita", Avatar.DOG, 9), new RankingEntry(2, USER_ID, "julia", Avatar.CAT, 4)));
 
 		mockMvc.perform(get("/api/decks/" + DECK_ID + "/ranking").with(authentication(USER)))
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$[0].position").value(1))
-				.andExpect(jsonPath("$[0].name").value("Rita"))
+				.andExpect(jsonPath("$[0].username").value("rita"))
 				.andExpect(jsonPath("$[0].reviewedFlashcards").value(9))
 				.andExpect(jsonPath("$[0].me").value(false))
 				.andExpect(jsonPath("$[1].me").value(true));

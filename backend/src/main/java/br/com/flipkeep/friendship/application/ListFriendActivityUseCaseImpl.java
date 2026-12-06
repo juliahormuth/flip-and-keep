@@ -50,11 +50,11 @@ public class ListFriendActivityUseCaseImpl implements ListFriendActivityUseCase 
 		return counts.stream()
 				.map(count -> {
 					User friend = friends.get(count.userId());
-					return new FriendActivity(friend.getId(), friend.getName(), friend.getAvatar(), count.day(),
+					return new FriendActivity(friend.getId(), friend.getUsername(), friend.getAvatar(), count.day(),
 							count.reviewedFlashcards());
 				})
 				.sorted(Comparator.comparing(FriendActivity::day).reversed()
-						.thenComparing(FriendActivity::name, String.CASE_INSENSITIVE_ORDER))
+						.thenComparing(FriendActivity::username))
 				.toList();
 	}
 }

@@ -63,88 +63,103 @@ export function FriendsPage() {
 				<p className={styles.subtitle}>Encontre pessoas pelo nome de usuário</p>
 			</header>
 
-			<UserSearch key={searchKey} label="Adicionar amigo">
-				{(user) =>
-					user.relation === 'NONE' ? (
-						<Button type="button" loading={send.isPending} onClick={() => sendTo(user)}>
-							Enviar pedido
-						</Button>
-					) : (
-						<span className={styles.note}>{relationLabels[user.relation]}</span>
-					)
-				}
-			</UserSearch>
-			{send.isError && <Alert>{messageForSendError(send.error)}</Alert>}
-			{sentTo && !send.isError && (
-				<p role="status" className={styles.note}>
-					{requestSentMessage(sentTo)}
-				</p>
-			)}
-			{answerError && <Alert>{messageForAnswerError(answerError)}</Alert>}
-			{(friends.isError || requests.isError) && <Alert>Não foi possível carregar seus amigos.</Alert>}
-
-			<section aria-labelledby="incoming-title" className={styles.section}>
-				<h2 id="incoming-title" className={styles.sectionTitle}>
-					Pedidos recebidos
-				</h2>
-				{requests.data && incoming.length === 0 && <p className={styles.empty}>Nenhum pedido recebido.</p>}
-				{incoming.length > 0 && (
-					<ul className={styles.list} aria-label="Pedidos recebidos">
-						{incoming.map((request) => (
-							<li key={request.id} className={styles.row}>
-								<Avatar avatar={request.avatar} />
-								<span className={styles.name}>{request.name}</span>
-								<Button type="button" disabled={answering} aria-label={`Aceitar pedido de ${request.name}`} onClick={() => accept.mutate(request.id)}>
-									Aceitar
+			<div className={styles.layout}>
+				<div className={styles.main}>
+					<div className={styles.card}>
+					<UserSearch key={searchKey} label="Adicionar amigo">
+						{(user) =>
+							user.relation === 'NONE' ? (
+								<Button type="button" loading={send.isPending} onClick={() => sendTo(user)}>
+									Enviar pedido
 								</Button>
-								<Button type="button" variant="ghost" disabled={answering} aria-label={`Recusar pedido de ${request.name}`} onClick={() => decline.mutate(request.id)}>
-									Recusar
-								</Button>
-							</li>
-						))}
-					</ul>
+							) : (
+								<span className={styles.note}>{relationLabels[user.relation]}</span>
+							)
+						}
+					</UserSearch>
+				</div>
+				{send.isError && <Alert>{messageForSendError(send.error)}</Alert>}
+				{sentTo && !send.isError && (
+					<p role="status" className={styles.note}>
+						{requestSentMessage(sentTo)}
+					</p>
 				)}
-			</section>
+				{answerError && <Alert>{messageForAnswerError(answerError)}</Alert>}
+				{(friends.isError || requests.isError) && <Alert>Não foi possível carregar seus amigos.</Alert>}
 
-			<section aria-labelledby="outgoing-title" className={styles.section}>
-				<h2 id="outgoing-title" className={styles.sectionTitle}>
-					Pedidos enviados
-				</h2>
-				{requests.data && outgoing.length === 0 && <p className={styles.empty}>Nenhum pedido pendente.</p>}
-				{outgoing.length > 0 && (
-					<ul className={styles.list} aria-label="Pedidos enviados">
-						{outgoing.map((request) => (
-							<li key={request.id} className={styles.row}>
-								<Avatar avatar={request.avatar} />
-								<span className={styles.name}>{request.name}</span>
-								<Button type="button" variant="ghost" disabled={answering} aria-label={`Cancelar pedido para ${request.name}`} onClick={() => cancel.mutate(request.id)}>
-									Cancelar
-								</Button>
-							</li>
-						))}
-					</ul>
-				)}
-			</section>
+				<section aria-labelledby="incoming-title" className={`${styles.section} ${styles.card}`}>
+					<h2 id="incoming-title" className={styles.sectionTitle}>
+						Pedidos recebidos
+					</h2>
+					{requests.data && incoming.length === 0 && <p className={styles.empty}>Nenhum pedido recebido.</p>}
+					{incoming.length > 0 && (
+						<ul className={styles.list} aria-label="Pedidos recebidos">
+							{incoming.map((request) => (
+								<li key={request.id} className={styles.row}>
+									<Avatar avatar={request.avatar} />
+									<span className={styles.who}>
+										<span className={styles.name}>{request.name}</span>
+										<span className={styles.username}>@{request.username}</span>
+									</span>
+									<Button type="button" disabled={answering} aria-label={`Aceitar pedido de ${request.name}`} onClick={() => accept.mutate(request.id)}>
+										Aceitar
+									</Button>
+									<Button type="button" variant="ghost" disabled={answering} aria-label={`Recusar pedido de ${request.name}`} onClick={() => decline.mutate(request.id)}>
+										Recusar
+									</Button>
+								</li>
+							))}
+						</ul>
+					)}
+				</section>
 
-			<section aria-labelledby="friends-title" className={styles.section}>
-				<h2 id="friends-title" className={styles.sectionTitle}>
-					Seus amigos{friends.data && friends.data.length > 0 ? ` (${friends.data.length})` : ''}
-				</h2>
-				{friends.data && friends.data.length === 0 && <p className={styles.empty}>Você ainda não tem amigos adicionados.</p>}
-				{friends.data && friends.data.length > 0 && (
-					<ul className={styles.list} aria-label="Seus amigos">
-						{friends.data.map((friend) => (
-							<li key={friend.userId} className={styles.row}>
-								<Avatar avatar={friend.avatar} />
-								<span className={styles.name}>{friend.name}</span>
-								<Button type="button" variant="ghost" aria-label={`Remover ${friend.name} dos amigos`} onClick={() => setToRemove(friend)}>
-									Remover
-								</Button>
-							</li>
-						))}
-					</ul>
-				)}
-			</section>
+				<section aria-labelledby="outgoing-title" className={`${styles.section} ${styles.card}`}>
+					<h2 id="outgoing-title" className={styles.sectionTitle}>
+						Pedidos enviados
+					</h2>
+					{requests.data && outgoing.length === 0 && <p className={styles.empty}>Nenhum pedido pendente.</p>}
+					{outgoing.length > 0 && (
+						<ul className={styles.list} aria-label="Pedidos enviados">
+							{outgoing.map((request) => (
+								<li key={request.id} className={styles.row}>
+									<Avatar avatar={request.avatar} />
+									<span className={styles.who}>
+										<span className={styles.name}>{request.name}</span>
+										<span className={styles.username}>@{request.username}</span>
+									</span>
+									<Button type="button" variant="ghost" disabled={answering} aria-label={`Cancelar pedido para ${request.name}`} onClick={() => cancel.mutate(request.id)}>
+										Cancelar
+									</Button>
+								</li>
+							))}
+						</ul>
+					)}
+				</section>
+
+				</div>
+				<section aria-labelledby="friends-title" className={`${styles.section} ${styles.card}`}>
+					<h2 id="friends-title" className={styles.sectionTitle}>
+						Seus amigos{friends.data && friends.data.length > 0 ? ` (${friends.data.length})` : ''}
+					</h2>
+					{friends.data && friends.data.length === 0 && <p className={styles.empty}>Você ainda não tem amigos adicionados.</p>}
+					{friends.data && friends.data.length > 0 && (
+						<ul className={styles.list} aria-label="Seus amigos">
+							{friends.data.map((friend) => (
+								<li key={friend.userId} className={styles.row}>
+									<Avatar avatar={friend.avatar} />
+									<span className={styles.who}>
+										<span className={styles.name}>{friend.name}</span>
+										<span className={styles.username}>@{friend.username}</span>
+									</span>
+									<Button type="button" variant="ghost" aria-label={`Remover ${friend.name} dos amigos`} onClick={() => setToRemove(friend)}>
+										Remover
+									</Button>
+								</li>
+							))}
+						</ul>
+					)}
+				</section>
+			</div>
 
 			<ConfirmDialog
 				open={toRemove !== null}

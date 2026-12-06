@@ -59,9 +59,9 @@ test.describe('captures for the report (set CAPTURE_DIR to save them)', () => {
 		await reader.getByRole('button', { name: 'Pesquisar' }).click();
 		await expect(reader.getByRole('link', { name: 'Anatomia humana' }).first()).toBeVisible();
 		await reader.screenshot({ path: `${captureDir}/${name}-explorar.png`, fullPage: true });
-		await page.getByRole('button', { name: 'Adicionar participante' }).click();
-		const inviteDialog = page.getByRole('dialog', { name: 'Adicionar participante' });
-		await inviteDialog.getByLabel('Papel').selectOption({ label: 'Editor' });
+		await page.getByRole('link', { name: 'Adicionar participante' }).click();
+		const inviteDialog = page;
+		await inviteDialog.getByLabel('Editor', { exact: true }).check({ force: true });
 		await inviteDialog.getByLabel('Nome de usuário').fill(usernameFor(readerEmail));
 		await inviteDialog.getByRole('button', { name: 'Pesquisar' }).click();
 		await expect(inviteDialog.getByRole('group', { name: 'Usuário encontrado' })).toBeVisible();

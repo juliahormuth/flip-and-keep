@@ -14,9 +14,9 @@ const deckDto = {
 	role: 'READER',
 };
 const ranking = [
-	{ position: 1, userId: 'u2', name: 'Rita', avatar: 'DOG', reviewedFlashcards: 9, me: false },
-	{ position: 1, userId: 'u3', name: 'Eduardo', avatar: 'CAT', reviewedFlashcards: 9, me: false },
-	{ position: 3, userId: 'u1', name: 'Julia', avatar: 'CAT', reviewedFlashcards: 1, me: true },
+	{ position: 1, userId: 'u2', username: 'rita', avatar: 'DOG', reviewedFlashcards: 9, me: false },
+	{ position: 1, userId: 'u3', username: 'eduardo', avatar: 'CAT', reviewedFlashcards: 9, me: false },
+	{ position: 3, userId: 'u1', username: 'julia', avatar: 'CAT', reviewedFlashcards: 1, me: true },
 ];
 
 describe('DeckRanking', () => {
@@ -35,9 +35,9 @@ describe('DeckRanking', () => {
 		const rows = within(list).getAllByRole('listitem');
 
 		expect(rows).toHaveLength(3);
-		expect(rows[0]).toHaveTextContent('1ºRita9 flashcards revisados');
-		expect(rows[1]).toHaveTextContent('1ºEduardo');
-		expect(rows[2]).toHaveTextContent('3ºJulia (você)1 flashcard revisado');
+		expect(rows[0]).toHaveTextContent('1@rita9 flashcards revisados');
+		expect(rows[1]).toHaveTextContent('1@eduardo');
+		expect(rows[2]).toHaveTextContent('3@julia (você)1 flashcard revisado');
 	});
 
 	it('does not ask for the ranking when the user is not a participant', async () => {
@@ -50,7 +50,7 @@ describe('DeckRanking', () => {
 
 		await screen.findByRole('heading', { name: 'Anatomia' });
 
-		expect(screen.queryByRole('heading', { name: 'Ranking' })).not.toBeInTheDocument();
+		expect(screen.queryByRole('heading', { name: 'Ranking de revisões' })).not.toBeInTheDocument();
 		expect(asked).toBe(false);
 	});
 

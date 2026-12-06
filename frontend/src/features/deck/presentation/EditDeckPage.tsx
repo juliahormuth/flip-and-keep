@@ -1,4 +1,5 @@
 import { useNavigate, useParams } from 'react-router';
+import { BackLink } from '../../../shared/ui/BackLink';
 import { ButtonLink } from '../../../shared/ui/ButtonLink';
 import { DeckForm } from './DeckForm';
 import styles from './DeckFormPage.module.css';
@@ -35,6 +36,7 @@ export function EditDeckPage() {
 
 	return (
 		<section className={styles.page}>
+			<BackLink to={`/decks/${deck.id}`}>Voltar</BackLink>
 			<h1 className={styles.title}>Editar baralho</h1>
 			<p className={styles.subtitle}>Mude o nome, a descrição ou quem pode acessar o baralho.</p>
 			<DeckForm

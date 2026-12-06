@@ -23,8 +23,9 @@ test('a user finds a public deck of someone else, joins it and sees it on the ho
 	const results = reader.getByRole('list', { name: 'Baralhos públicos' });
 	await expect(results.getByRole('link', { name })).toBeVisible();
 	await expect(results.getByRole('listitem')).toHaveCount(1);
-	await results.getByRole('button', { name: 'Participar' }).click();
-	await expect(results.getByText('Você participa como Leitor')).toBeVisible();
+	await results.getByRole('link', { name }).click();
+	await reader.getByRole('button', { name: 'Participar' }).click();
+	await expect(reader.getByText('Você participa como Leitor')).toBeVisible();
 
 	await reader.getByRole('navigation', { name: 'Menu principal' }).getByRole('link', { name: 'Início' }).click();
 	const mine = reader.getByRole('list', { name: 'Seus baralhos' });

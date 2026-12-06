@@ -1,18 +1,19 @@
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
+import { BackLink } from '../../../shared/ui/BackLink';
 import { Alert } from '../../../shared/ui/Alert';
 import { Button } from '../../../shared/ui/Button';
 import { ButtonLink } from '../../../shared/ui/ButtonLink';
 import { ConfirmDialog } from '../../../shared/ui/ConfirmDialog';
-import { LogoutIcon, PencilIcon, PlayIcon, PlusIcon, TrashIcon } from '../../../shared/ui/icons';
+import { LayersIcon, LogoutIcon, PencilIcon, PlayIcon, PlusIcon, TrashIcon, UsersIcon } from '../../../shared/ui/icons';
 import { FlashcardList } from '../../flashcard/presentation/FlashcardList';
 import { DeckRanking } from '../../review/presentation/DeckRanking';
-import { DeckTeamPanel } from './DeckTeamPanel';
 import { canEditFlashcards } from '../domain/Deck';
 import { DeckNotFoundError } from '../domain/errors';
-import { messageForDeleteDeckError, messageForJoinDeckError, messageForLeaveDeckError, roleLabels } from './deckMessages';
+import { messageForDeleteDeckError, messageForJoinDeckError, messageForLeaveDeckError } from './deckMessages';
 import { useDeck, useDeleteDeck, useJoinDeck, useLeaveDeck } from './deckQueries';
 import styles from './DeckPage.module.css';
+import { RoleBadge } from './RoleBadge';
 import { VisibilityBadge } from './VisibilityBadge';
 
 export function DeckPage() {
@@ -43,9 +44,15 @@ export function DeckPage() {
 
 	return (
 		<article className={styles.page}>
+			<BackLink to={deck.role ? '/' : '/explore'}>{deck.role ? 'Meus baralhos' : 'Explorar'}</BackLink>
 			<header>
 				<div className={styles.titleRow}>
-					<h1 className={styles.title}>{deck.name}</h1>
+					<div className={styles.heading}>
+						<span className={styles.icon}>
+							<LayersIcon size={28} />
+						</span>
+						<h1 className={styles.title}>{deck.name}</h1>
+					</div>
 					<div className={styles.actions}>
 						{deck.role && (
 							<ButtonLink to={`/decks/${deck.id}/study`}>
@@ -67,6 +74,10 @@ export function DeckPage() {
 						)}
 						{deck.ownedByMe && (
 							<>
+								<ButtonLink to={`/decks/${deck.id}/participants`} variant="secondary">
+									<UsersIcon size={18} />
+									Adicionar participante
+								</ButtonLink>
 								<ButtonLink to={`/decks/${deck.id}/edit`} variant="secondary">
 									<PencilIcon size={18} />
 									Editar
@@ -81,21 +92,25 @@ export function DeckPage() {
 				</div>
 				<div className={styles.meta}>
 					<VisibilityBadge visibility={deck.visibility} />
-					{deck.role && deck.role !== 'OWNER' && <span>Você participa como {roleLabels[deck.role]}</span>}
+					{deck.role && <RoleBadge role={deck.role} />}
 					<span>Criado em {new Date(deck.createdAt).toLocaleDateString('pt-BR', { dateStyle: 'long' })}</span>
 				</div>
 			</header>
 			{joinDeck.isError && <Alert>{messageForJoinDeckError(joinDeck.error)}</Alert>}
-			{deck.description ? (
-				<p className={styles.description}>{deck.description}</p>
-			) : (
-				<p className={styles.empty}>Este baralho não tem descrição.</p>
-			)}
+			<section className={styles.descriptionBlock} aria-labelledby="description-title">
+				<h2 id="description-title" className={styles.sectionLabel}>
+					Descrição
+				</h2>
+				{deck.description ? (
+					<p className={styles.description}>{deck.description}</p>
+				) : (
+					<p className={styles.empty}>Este baralho não tem descrição.</p>
+				)}
+			</section>
 			<div className={[styles.content, deck.role ? styles.withRanking : ''].filter(Boolean).join(' ')}>
 				<FlashcardList deckId={deck.id} canEdit={canEditFlashcards(deck)} />
-				{deck.role && <DeckRanking deckId={deck.id} />}
+				{deck.role && <DeckRanking deckId={deck.id} manageTo={deck.ownedByMe ? `/decks/${deck.id}/participants` : undefined} />}
 			</div>
-			{deck.ownedByMe && <DeckTeamPanel deckId={deck.id} />}
 			{(deck.role === 'EDITOR' || deck.role === 'READER') && (
 				<ConfirmDialog
 					open={confirmingLeave}

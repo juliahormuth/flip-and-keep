@@ -72,6 +72,9 @@
 }
 
 .footer {
+	display: flex;
+	align-items: center;
+	gap: 6px;
 	margin-top: auto;
 	padding-top: 4px;
 	font-size: 0.875rem;
@@ -83,17 +86,4 @@
 	flex-wrap: wrap;
 	justify-content: flex-end;
 	gap: 6px;
-}
-
-.role {
-	padding: 2px 10px;
-	font-size: 0.875rem;
-	font-weight: 700;
-	color: var(--color-white);
-	background: var(--color-blue);
-	border-radius: 999px;
-}
-
-.action {
-	position: relative;
 }

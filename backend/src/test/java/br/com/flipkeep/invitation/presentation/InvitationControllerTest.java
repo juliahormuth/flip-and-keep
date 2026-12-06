@@ -140,13 +140,14 @@ class InvitationControllerTest {
 	@Test
 	void listsMyPendingInvitations() throws Exception {
 		when(listMyInvitations.execute(USER_ID)).thenReturn(List.of(new MyInvitationView(INVITATION_ID, DECK_ID,
-				"Anatomia", "Olivia", DeckRole.EDITOR, Instant.parse("2026-01-01T10:00:00Z"))));
+				"Anatomia", "Olivia", "olivia", DeckRole.EDITOR, Instant.parse("2026-01-01T10:00:00Z"))));
 
 		mockMvc.perform(get("/api/invitations").with(authentication(USER)))
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$[0].deckId").value(DECK_ID.toString()))
 				.andExpect(jsonPath("$[0].deckName").value("Anatomia"))
 				.andExpect(jsonPath("$[0].inviterName").value("Olivia"))
+				.andExpect(jsonPath("$[0].inviterUsername").value("olivia"))
 				.andExpect(jsonPath("$[0].role").value("EDITOR"));
 	}
 

@@ -9,6 +9,7 @@ const mine: MyInvitation = {
 	deckId: 'd1',
 	deckName: 'Anatomia',
 	inviterName: 'Olivia',
+	inviterUsername: 'ana',
 	role: 'EDITOR',
 	createdAt: '2026-01-01T12:00:00Z',
 };

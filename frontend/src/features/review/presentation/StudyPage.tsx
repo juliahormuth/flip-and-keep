@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { useParams } from 'react-router';
+import { Link, useParams } from 'react-router';
 import { Alert } from '../../../shared/ui/Alert';
 import { ButtonLink } from '../../../shared/ui/ButtonLink';
 import { Button } from '../../../shared/ui/Button';
-import { ArrowLeftIcon } from '../../../shared/ui/icons';
+import { ArrowLeftIcon, CloseIcon } from '../../../shared/ui/icons';
 import { DeckNotFoundError } from '../../deck/domain/errors';
 import { useDeck } from '../../deck/presentation/deckQueries';
 import { StudyDeckNotFoundError, StudyFlashcardNotFoundError, StudyNotParticipantError } from '../domain/errors';
@@ -14,6 +14,14 @@ import { useRecordReview, useStudyQueue } from './reviewQueries';
 import styles from './StudyPage.module.css';
 
 export function StudyPage() {
+	return (
+		<div className={styles.screen}>
+			<StudyContent />
+		</div>
+	);
+}
+
+function StudyContent() {
 	const { deckId = '' } = useParams();
 	const deck = useDeck(deckId);
 	const queue = useStudyQueue(deckId);
@@ -116,48 +124,66 @@ function StudySession({ deckId, deckName, cards }: StudySessionProps) {
 	return (
 		<section className={styles.page} aria-labelledby="study-title">
 			<header className={styles.header}>
-				<h1 id="study-title" className={styles.title}>
-					Estudar: {deckName}
-				</h1>
-				<p className={styles.progressText}>
-					Flashcard {position + 1} de {cards.length}
-					{current.newCard ? ' · novo' : ''}
-				</p>
+				<Link to={`/decks/${deckId}`} className={styles.exit}>
+					<CloseIcon size={18} />
+					Sair da revisão
+				</Link>
+				<div className={styles.heading}>
+					<h1 id="study-title" className={styles.title}>
+						Estudar: {deckName}
+					</h1>
+					<p className={styles.progressText}>
+						Flashcard {position + 1} de {cards.length}
+						{current.newCard ? ' · novo' : ''}
+					</p>
+				</div>
 				<progress className={styles.progress} value={position} max={cards.length} aria-label="Progresso da sessão" />
 			</header>
-			<article className={styles.card}>
-				<span className={styles.label}>Frente</span>
-				<p className={styles.text}>{current.front}</p>
-				{revealed && (
-					<div ref={answer} tabIndex={-1} className={styles.answer}>
-						<span className={styles.label}>Verso</span>
-						<p className={styles.text}>{current.back}</p>
-					</div>
+			<div className={styles.stage}>
+				<article className={styles.card}>
+					{revealed ? (
+						<>
+							<p className={styles.frontText}>{current.front}</p>
+							<div ref={answer} tabIndex={-1} className={styles.answer}>
+								<span className={`${styles.label} ${styles.labelBack}`}>Verso</span>
+								<p className={styles.text}>{current.back}</p>
+							</div>
+						</>
+					) : (
+						<>
+							<span className={styles.label}>Frente</span>
+							<p className={styles.text}>{current.front}</p>
+							<p className={styles.hint}>Pense na resposta antes de virar o cartão.</p>
+						</>
+					)}
+				</article>
+				{recordReview.isError && !(recordReview.error instanceof StudyFlashcardNotFoundError) && (
+					<Alert>{recordReviewErrorMessage}</Alert>
 				)}
-			</article>
-			{recordReview.isError && !(recordReview.error instanceof StudyFlashcardNotFoundError) && (
-				<Alert>{recordReviewErrorMessage}</Alert>
-			)}
-			{revealed ? (
-				<div className={styles.grades} role="group" aria-label="Como foi lembrar?">
-					{gradeOptions.map((option) => (
-						<button
-							key={option.grade}
-							type="button"
-							className={`${styles.grade} ${styles[option.grade]}`}
-							disabled={recordReview.isPending}
-							onClick={() => grade(current.id, option.grade)}
-						>
-							<span className={styles.gradeLabel}>{option.label}</span>
-							<span className={styles.gradeHint}>{option.hint}</span>
-						</button>
-					))}
-				</div>
-			) : (
-				<Button ref={revealButton} type="button" fullWidth onClick={() => setRevealed(true)}>
-					Mostrar resposta
-				</Button>
-			)}
+				{revealed ? (
+					<>
+						<p className={styles.prompt}>Como foi lembrar desta resposta?</p>
+						<div className={styles.grades} role="group" aria-label="Como foi lembrar?">
+							{gradeOptions.map((option) => (
+								<button
+									key={option.grade}
+									type="button"
+									className={`${styles.grade} ${styles[option.grade]}`}
+									disabled={recordReview.isPending}
+									onClick={() => grade(current.id, option.grade)}
+								>
+									<span className={styles.gradeLabel}>{option.label}</span>
+									<span className={styles.gradeHint}>{option.hint}</span>
+								</button>
+							))}
+						</div>
+					</>
+				) : (
+					<Button ref={revealButton} type="button" onClick={() => setRevealed(true)}>
+						Mostrar resposta
+					</Button>
+				)}
+			</div>
 		</section>
 	);
 }

@@ -12,6 +12,7 @@ export interface MyInvitation {
 	deckId: string;
 	deckName: string;
 	inviterName: string;
+	inviterUsername: string;
 	role: InvitableRole;
 	createdAt: string;
 }

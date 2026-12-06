@@ -36,7 +36,7 @@ export function RegisterPage() {
 	return (
 		<section className={styles.card}>
 			<h1 className={styles.title}>Criar conta</h1>
-			<p className={styles.subtitle}>Comece a revisar no momento certo.</p>
+			<p className={styles.subtitle}>Comece a montar seus baralhos em menos de um minuto.</p>
 			<form
 				className={styles.form}
 				noValidate

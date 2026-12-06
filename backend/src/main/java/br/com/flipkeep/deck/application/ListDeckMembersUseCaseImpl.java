@@ -34,8 +34,11 @@ public class ListDeckMembersUseCaseImpl implements ListDeckMembersUseCase {
 		Map<UUID, User> usersById = users.findAllById(found.stream().map(DeckMember::getUserId).toList()).stream()
 				.collect(Collectors.toMap(User::getId, Function.identity()));
 		return found.stream()
-				.map(member -> new DeckMemberView(member.getUserId(), usersById.get(member.getUserId()).getName(),
-						member.getRole(), member.getJoinedAt()))
+				.map(member -> {
+					User user = usersById.get(member.getUserId());
+					return new DeckMemberView(member.getUserId(), user.getName(), user.getUsername(), user.getAvatar(),
+							member.getRole(), member.getJoinedAt());
+				})
 				.toList();
 	}
 }

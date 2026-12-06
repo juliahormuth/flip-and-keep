@@ -34,7 +34,7 @@ public class ListFriendsUseCaseImpl implements ListFriendsUseCase {
 		return accepted.stream()
 				.map(friendship -> {
 					User other = others.get(friendship.otherUser(userId));
-					return new FriendView(other.getId(), other.getName(), other.getAvatar(), friendship.getRespondedAt());
+					return new FriendView(other.getId(), other.getName(), other.getUsername(), other.getAvatar(), friendship.getRespondedAt());
 				})
 				.sorted(Comparator.comparing(FriendView::name, String.CASE_INSENSITIVE_ORDER))
 				.toList();

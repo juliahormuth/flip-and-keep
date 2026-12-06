@@ -56,10 +56,10 @@ class GetDeckRankingUseCaseTest {
 		review(reader, 3);
 
 		assertThat(useCase.execute(deck.getId(), owner.getId()))
-				.extracting(RankingEntry::name, RankingEntry::reviewedFlashcards, RankingEntry::position)
-				.containsExactly(org.assertj.core.groups.Tuple.tuple("Eduardo", 5L, 1),
-						org.assertj.core.groups.Tuple.tuple("Rita", 3L, 2),
-						org.assertj.core.groups.Tuple.tuple("Olivia", 2L, 3));
+				.extracting(RankingEntry::username, RankingEntry::reviewedFlashcards, RankingEntry::position)
+				.containsExactly(org.assertj.core.groups.Tuple.tuple("eduardo", 5L, 1),
+						org.assertj.core.groups.Tuple.tuple("rita", 3L, 2),
+						org.assertj.core.groups.Tuple.tuple("olivia", 2L, 3));
 	}
 
 	@Test
@@ -69,10 +69,10 @@ class GetDeckRankingUseCaseTest {
 		review(reader, 2);
 
 		assertThat(useCase.execute(deck.getId(), editor.getId()))
-				.extracting(RankingEntry::name, RankingEntry::position)
-				.containsExactly(org.assertj.core.groups.Tuple.tuple("Eduardo", 1),
-						org.assertj.core.groups.Tuple.tuple("Rita", 1),
-						org.assertj.core.groups.Tuple.tuple("Olivia", 3));
+				.extracting(RankingEntry::username, RankingEntry::position)
+				.containsExactly(org.assertj.core.groups.Tuple.tuple("eduardo", 1),
+						org.assertj.core.groups.Tuple.tuple("rita", 1),
+						org.assertj.core.groups.Tuple.tuple("olivia", 3));
 		assertThat(useCase.execute(deck.getId(), reader.getId()).get(2).reviewedFlashcards()).isZero();
 	}
 
@@ -82,7 +82,7 @@ class GetDeckRankingUseCaseTest {
 		logs.recordOncePerDay(owner.getId(), other.getId(), UUID.randomUUID(), DAY);
 		review(stranger, 4);
 
-		assertThat(useCase.execute(deck.getId(), owner.getId())).extracting(RankingEntry::name).containsExactly("Olivia");
+		assertThat(useCase.execute(deck.getId(), owner.getId())).extracting(RankingEntry::username).containsExactly("olivia");
 		assertThat(useCase.execute(deck.getId(), owner.getId()).get(0).reviewedFlashcards()).isZero();
 	}
 

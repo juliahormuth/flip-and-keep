@@ -38,7 +38,7 @@ public class ListFriendRequestsUseCaseImpl implements ListFriendRequestsUseCase 
 					FriendRequestView.Direction direction = request.getAddresseeId().equals(userId)
 							? FriendRequestView.Direction.INCOMING
 							: FriendRequestView.Direction.OUTGOING;
-					return new FriendRequestView(request.getId(), direction, other.getId(), other.getName(),
+					return new FriendRequestView(request.getId(), direction, other.getId(), other.getName(), other.getUsername(),
 							other.getAvatar(), request.getCreatedAt());
 				})
 				.toList();

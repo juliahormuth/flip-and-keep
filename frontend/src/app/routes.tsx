@@ -7,6 +7,7 @@ import { RegisterPage } from '../features/auth/presentation/RegisterPage';
 import { RequireAuth } from '../features/auth/presentation/RequireAuth';
 import { SessionExpiryBoundary } from '../features/auth/presentation/SessionExpiryBoundary';
 import { ExplorePage } from '../features/deck/presentation/ExplorePage';
+import { DeckParticipantsPage } from '../features/deck/presentation/DeckParticipantsPage';
 import { EditDeckPage } from '../features/deck/presentation/EditDeckPage';
 import { DeckPage } from '../features/deck/presentation/DeckPage';
 import { HomePage } from '../features/deck/presentation/HomePage';
@@ -50,11 +51,12 @@ export const routes: RouteObject[] = [
 							{ path: '/decks/new', element: <NewDeckPage /> },
 							{ path: '/decks/:id', element: <DeckPage /> },
 							{ path: '/decks/:id/edit', element: <EditDeckPage /> },
-							{ path: '/decks/:deckId/study', element: <StudyPage /> },
+							{ path: '/decks/:id/participants', element: <DeckParticipantsPage /> },
 							{ path: '/decks/:deckId/flashcards/new', element: <FlashcardEditorPage /> },
 							{ path: '/decks/:deckId/flashcards/:flashcardId/edit', element: <FlashcardEditorPage /> },
 						],
 					},
+					{ path: '/decks/:deckId/study', element: <StudyPage /> },
 				],
 			},
 			{ path: '*', element: <Navigate to="/" replace /> },

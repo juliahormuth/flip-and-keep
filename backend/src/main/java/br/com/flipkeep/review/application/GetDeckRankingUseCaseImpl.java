@@ -43,7 +43,7 @@ public class GetDeckRankingUseCaseImpl implements GetDeckRankingUseCase {
 		Map<UUID, Long> counts = logs.countReviewedByUser(deckId);
 		List<User> participants = users.findAllById(participantIds).stream()
 				.sorted(Comparator.comparing((User user) -> counts.getOrDefault(user.getId(), 0L)).reversed()
-						.thenComparing(User::getName, String.CASE_INSENSITIVE_ORDER))
+						.thenComparing(User::getUsername))
 				.toList();
 		List<RankingEntry> ranking = new ArrayList<>();
 		for (int index = 0; index < participants.size(); index++) {
@@ -51,7 +51,7 @@ public class GetDeckRankingUseCaseImpl implements GetDeckRankingUseCase {
 			long count = counts.getOrDefault(user.getId(), 0L);
 			boolean tiesWithPrevious = index > 0 && ranking.get(index - 1).reviewedFlashcards() == count;
 			int position = tiesWithPrevious ? ranking.get(index - 1).position() : index + 1;
-			ranking.add(new RankingEntry(position, user.getId(), user.getName(), user.getAvatar(), count));
+			ranking.add(new RankingEntry(position, user.getId(), user.getUsername(), user.getAvatar(), count));
 		}
 		return ranking;
 	}

@@ -30,8 +30,8 @@ describe('ExplorePage', () => {
 		expect(await screen.findByRole('heading', { name: 'Explorar' })).toBeInTheDocument();
 		const list = await screen.findByRole('list', { name: 'Baralhos públicos' });
 		expect(within(list).getByRole('link', { name: 'Inglês básico' })).toHaveAttribute('href', '/decks/p1');
-		expect(within(list).getByRole('button', { name: 'Participar' })).toBeInTheDocument();
-		expect(within(list).getByText('Você participa como Leitor')).toBeInTheDocument();
+		expect(within(list).queryByRole('button', { name: 'Participar' })).not.toBeInTheDocument();
+		expect(within(list).getByText('Leitor')).toBeInTheDocument();
 	});
 
 	it('searches with the typed term', async () => {
@@ -47,7 +47,7 @@ describe('ExplorePage', () => {
 		await screen.findByRole('link', { name: 'Verbos irregulares' });
 
 		await userEvent.type(screen.getByLabelText('Pesquisar baralhos públicos'), '  inglês ');
-		await userEvent.click(screen.getByRole('button', { name: 'Pesquisar' }));
+		await userEvent.keyboard('{Enter}');
 
 		expect(await screen.findByText('Baralhos públicos com "inglês".')).toBeInTheDocument();
 		expect(screen.queryByRole('link', { name: 'Verbos irregulares' })).not.toBeInTheDocument();
@@ -61,38 +61,9 @@ describe('ExplorePage', () => {
 		expect(await screen.findByText('Ainda não há baralhos públicos de outras pessoas.')).toBeInTheDocument();
 
 		await userEvent.type(screen.getByLabelText('Pesquisar baralhos públicos'), 'xyz');
-		await userEvent.click(screen.getByRole('button', { name: 'Pesquisar' }));
+		await userEvent.keyboard('{Enter}');
 
 		expect(await screen.findByText('Nenhum baralho público encontrado para "xyz".')).toBeInTheDocument();
-	});
-
-	it('joins a deck and then shows the role instead of the button', async () => {
-		let isMember = false;
-		server.use(
-			http.get('*/api/decks/public', () => HttpResponse.json([{ ...open, role: isMember ? 'READER' : null }])),
-			http.post('*/api/decks/p1/members', () => {
-				isMember = true;
-				return HttpResponse.json({ ...open, role: 'READER' }, { status: 201 });
-			}),
-		);
-		renderApp('/explore');
-
-		await userEvent.click(await screen.findByRole('button', { name: 'Participar' }));
-
-		expect(await screen.findByText('Você participa como Leitor')).toBeInTheDocument();
-		expect(screen.queryByRole('button', { name: 'Participar' })).not.toBeInTheDocument();
-	});
-
-	it('shows a message when joining fails', async () => {
-		server.use(
-			http.get('*/api/decks/public', () => HttpResponse.json([open])),
-			http.post('*/api/decks/p1/members', () => HttpResponse.json({ detail: 'x' }, { status: 409 })),
-		);
-		renderApp('/explore');
-
-		await userEvent.click(await screen.findByRole('button', { name: 'Participar' }));
-
-		expect(await screen.findByRole('alert')).toHaveTextContent('Você já participa deste baralho.');
 	});
 
 	it('shows a joined deck on the home page with the reader tag', async () => {
