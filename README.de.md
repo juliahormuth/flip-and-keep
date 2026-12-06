@@ -18,8 +18,4 @@ Webplattform zum Erstellen und Wiederholen von Karteikarten-Stapeln mit verteilt
 - **Backend:** Java 21, Spring Boot 4, Spring Data JPA, Flyway
 - **Datenbank:** PostgreSQL
 - **Frontend:** TypeScript, React, Vite
-- **CI/CD (geplant):** GitHub Actions
-
-## Status
-
-In Entwicklung. Die Dokumentation befindet sich im Aufbau.
+- **CI/CD:** GitHub Actions
