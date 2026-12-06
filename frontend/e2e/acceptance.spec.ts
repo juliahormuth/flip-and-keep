@@ -654,7 +654,7 @@ test.describe('collaboration', () => {
 
 	test('CT43 removes a participant after confirmation', async ({ ana, join }, testInfo) => {
 		const { bruno, url } = await invitedMember(ana, join, 'Leitor');
-		await ana.page.reload();
+		await ana.page.goto(url);
 
 		await ana.page.getByRole('link', { name: 'Gerenciar' }).click();
 		await ana.page.getByRole('button', { name: `Remover ${bruno.name}` }).click();
